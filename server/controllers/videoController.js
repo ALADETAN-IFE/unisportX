@@ -33,6 +33,12 @@ exports.uploadVideo = async (req, res) => {
       });
     }
     const existingUser = await User.findById(userId);
+    if (!existingUser) {
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
+      return res.status(401).json({ error: "User not found" });
+    }
 
     // Playlist logic (can use schoolName or faculty for playlist)
     const playlistName = `${schoolFaculty || eventType} (${schoolName}) (${year})`;
