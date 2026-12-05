@@ -5,7 +5,7 @@ const User = require('../models/User');
 
 exports.uploadVideo = async (req, res) => {
   try {
-    const filePath = req.file.path;
+    const filePath = req.file?.path;
     const {
       title,
       country,
