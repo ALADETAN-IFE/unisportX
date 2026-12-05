@@ -192,9 +192,9 @@ exports.check = async (req, res) => {
     }
 
     // Check if user is active
-    // if (user.isActive === false) {
-    //   return res.status(401).json({ authenticated: false });
-    // }
+    if (user.isActive === false) {
+      return res.status(401).json({ authenticated: false });
+    }
 
     res.status(200).json({ 
       authenticated: true, 
