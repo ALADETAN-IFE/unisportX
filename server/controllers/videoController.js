@@ -56,7 +56,7 @@ exports.uploadVideo = async (req, res) => {
         requestBody: {
           snippet: {
             title: playlistName,
-            description: `Playlist for ${schoolFaculty + "Games" || eventType} (${year})`,
+            description: `Playlist for ${schoolFaculty ? `${schoolFaculty} Games` : eventType} (${year})`,
           },
           status: {
             privacyStatus: "unlisted",
