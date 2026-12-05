@@ -6,7 +6,7 @@ const { generateVerificationEmailHTML, generateVerificationEmailText } = require
 
 
 async function sendWelcomeEmail(email, userName) {
-    const videosUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/app/videos'`;
+    const videosUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/app/videos`;
     
     const subject = "Welcome to UniSportX! 🎉";
     const htmlContent = await generateWelcomeEmailText(userName, videosUrl);
