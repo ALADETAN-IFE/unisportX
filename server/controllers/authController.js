@@ -241,7 +241,7 @@ exports.forgotPassword = async (req, res) => {
     await user.save();
 
     // Send password reset email
-    const resetUrl = `${req.protocol}://${req.get('host')}/reset-password/${resetToken}`;
+    const resetUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/reset-password?token=${resetToken}`;
     
     const emailSent = await sendPasswordResetEmail(email, user.username, resetUrl);
     
