@@ -116,7 +116,7 @@ const AdminPage = () => {
     const matchesFaculty = selectedFaculty === 'all' || faculty === selectedFaculty;
     const matchesSearch = video.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          video.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         video.uploadedBy.email.toLowerCase().includes(searchTerm.toLowerCase());
+                         (video.uploadedBy?.email?.toLowerCase().includes(searchTerm.toLowerCase()) ?? false);
     return matchesFaculty && matchesSearch;
   });
 
