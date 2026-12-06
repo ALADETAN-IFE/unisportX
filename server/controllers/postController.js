@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Post = require('../models/Post');
 const Video = require('../models/Video');
 const cloudinary = require('../config/cloudinary');
@@ -160,6 +161,9 @@ exports.getPosts = async (req, res) => {
 exports.getPost = async (req, res) => {
   try {
     const postId = req.params.postId;
+    if (!mongoose.Types.ObjectId.isValid(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID' });
+    }
     const post = await Post.findById(postId)
       .populate('author', 'username profilePicture')
       .populate('comments.user', 'username profilePicture')
