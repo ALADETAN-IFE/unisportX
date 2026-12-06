@@ -20,6 +20,11 @@ const path = require('path');
 // Connect to Database
 // connectDB();
 
+if (!process.env.JWT_SECRET || !process.env.MONGODB_URI) {
+  console.error('Missing required environment variables: JWT_SECRET and MONGODB_URI must be set.');
+  process.exit(1);
+}
+
 const app = express();
 
 // Init Middleware
