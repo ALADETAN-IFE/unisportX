@@ -362,6 +362,14 @@ exports.removeComment = async (req, res) => {
       return res.status(404).json({ message: 'Post not found' });
     }
 
+    const comment = post.comments.id(commentId);
+    if (!comment) {
+      return res.status(404).json({ message: 'Comment not found' });
+    }
+    if (comment.user.toString() !== userId) {
+      return res.status(403).json({ message: 'Not authorized to delete this comment' });
+    }
+
     await post.removeComment(commentId, userId);
     await post.populate('comments.user', 'username');
 
