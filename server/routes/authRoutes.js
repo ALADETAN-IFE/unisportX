@@ -1,6 +1,15 @@
 const express = require('express');
 const router = express.Router();
 const { signup, login, googleAuth, check, logout, forgotPassword, resetPassword, verifyEmail, resendVerification } = require('../controllers/authController');
+const { createRateLimiter } = require('../middleware/rateLimit');
+
+const authLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  message: 'Too many authentication attempts, please try again later.',
+});
+
+router.use(authLimiter);
 
 router.post('/signup', signup);
 router.post('/login', login);
