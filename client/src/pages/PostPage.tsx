@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
@@ -23,6 +23,14 @@ const PostPage = () => {
     const [newComment, setNewComment] = useState('');
     const [commentLoading, setCommentLoading] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
+    const timersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
+    useEffect(() => {
+        const timers = timersRef.current;
+        return () => {
+            timers.forEach((id) => clearTimeout(id));
+        };
+    }, []);
     
 
     const { userData: user } = useSelector((state: RootState) => state.uniSportX);
@@ -132,7 +140,7 @@ const PostPage = () => {
           
 
           // Fallback: Update local state immediately if Socket.IO doesn't work
-          setTimeout(() => {
+          const addTimer = setTimeout(() => {
             setPost(prevPost => {
               if (!prevPost) return prevPost;
               // Check if comment already exists (to avoid duplicates)
@@ -147,6 +155,7 @@ const PostPage = () => {
               return prevPost;
             });
           }, 100); // Small delay to allow Socket.IO event to fire first
+          timersRef.current.push(addTimer);
           
           setNewComment('');
         } catch (error) {
@@ -173,7 +182,7 @@ const PostPage = () => {
           
 
           // Fallback: Update local state immediately if Socket.IO doesn't work
-          setTimeout(() => {
+          const deleteTimer = setTimeout(() => {
             setPost(prevPost => {
               if (!prevPost) return prevPost;
               // Check if comment still exists (to avoid errors)
@@ -188,6 +197,7 @@ const PostPage = () => {
               return prevPost;
             });
           }, 100); // Small delay to allow Socket.IO event to fire first
+          timersRef.current.push(deleteTimer);
           
         } catch (error) {
           if (axios.isAxiosError(error)) {
