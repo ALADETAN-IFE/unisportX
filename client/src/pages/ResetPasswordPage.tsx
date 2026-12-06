@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import axios from 'axios';
@@ -14,6 +14,15 @@ const ResetPasswordPage = () => {
   const [success, setSuccess] = useState(false);
   const [token, setToken] = useState('');
   const navigate = useNavigate();
+  const redirectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const tokenFromUrl = searchParams.get('token');
@@ -51,7 +60,7 @@ const ResetPasswordPage = () => {
       if (response.data.message === 'Password reset successfully') {
         setSuccess(true);
         toast.success('Password reset successfully!');
-        setTimeout(() => {
+        redirectTimerRef.current = setTimeout(() => {
           navigate('/login');
         }, 3000);
       }
