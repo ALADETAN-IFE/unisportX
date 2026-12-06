@@ -14,7 +14,8 @@ exports.signup = async (req, res) => {
       return res.status(400).json({ message: 'fill all fields' });
     }
   try {
-    let user = await User.findOne({ email });
+    const normalizedEmail = email.toLowerCase();
+    let user = await User.findOne({ email: normalizedEmail });
     if (user) {
       return res.status(400).json({ message: 'The email already exists' });
     }
@@ -28,7 +29,7 @@ exports.signup = async (req, res) => {
 
     user = new User({
       username: username.toLowerCase(),
-      email,
+      email: normalizedEmail,
       password,
       verificationToken,
       verificationTokenExpires,
@@ -225,7 +226,7 @@ exports.forgotPassword = async (req, res) => {
   }
 
   try {
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.toLowerCase() });
     
     if (!user) {
       return res.status(200).json({ message: 'If your email is in our system, you will receive a reset link' });
@@ -346,7 +347,7 @@ exports.resendVerification = async (req, res) => {
   }
 
   try {
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: email.toLowerCase() });
     
     if (!user) {
       return res.status(404).json({ message: 'User with this email does not exist' });
