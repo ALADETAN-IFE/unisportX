@@ -76,12 +76,12 @@ exports.login = async (req, res) => {
     }
     const user = await User.findOne(payload);
     if (!user) {
-      return res.status(400).json({ message: 'This account doesn’t exist.' });
+      return res.status(400).json({ message: 'Invalid credentials.' });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      return res.status(400).json({ message: 'Your password is incorrect or this account doesn’t exist.' });
+      return res.status(400).json({ message: 'Invalid credentials.' });
     }
 
     if(user.isVerified == false){
