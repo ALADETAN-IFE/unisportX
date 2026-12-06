@@ -208,11 +208,13 @@ exports.updatePost = async (req, res) => {
     const updatedPost = await Post.findByIdAndUpdate(
       postId,
       {
-        content: content || post.content,
+        content: content !== undefined ? content : post.content,
         images,
-        tags: tags ? tags.split(',').map(tag => tag.trim()) : post.tags,
+        tags: tags !== undefined
+          ? (typeof tags === 'string' ? tags.split(',').map(tag => tag.trim()).filter(Boolean) : tags)
+          : post.tags,
         category: category || post.category,
-        isPublic: isPublic !== undefined ? isPublic !== 'false' : post.isPublic
+        isPublic: isPublic !== undefined ? isPublic !== 'false' && isPublic !== false : post.isPublic
       },
       { new: true }
     ).populate('author', 'username email');
