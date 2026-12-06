@@ -89,6 +89,12 @@ exports.login = async (req, res) => {
       });
     }
 
+    if (user.isActive === false) {
+      return res.status(403).json({
+        message: 'This account is currently deactivated',
+      });
+    }
+
     // Clear reset token fields
     if(user.resetPasswordExpires || user.resetPasswordToken){
       user.resetPasswordToken = undefined;
@@ -100,7 +106,7 @@ exports.login = async (req, res) => {
 
     const { password: _, ...userWithoutPassword } = user._doc;
         
-    res.status(200).json({ message: userWithoutPassword.isActive == true ? 'User logged in successfully': 'This account is currently deactivated', data: userWithoutPassword });
+    res.status(200).json({ message: 'User logged in successfully', data: userWithoutPassword });
   } catch (err) {
     console.error(err.message);
     res.status(500).json({ message: 'Something went wrong' });
