@@ -10,6 +10,11 @@ interface University {
   web_pages: string[];
 }
 
+interface WikidataCountryBinding {
+  country: { value: string };
+  countryLabel?: { value: string };
+}
+
 const UniSelect: React.FC = () => {
   const [countries, setCountries] = useState<Country[]>([]);
   const [selectedCountryName, setSelectedCountryName] = useState<string>("");
@@ -36,10 +41,10 @@ const UniSelect: React.FC = () => {
           headers: { Accept: 'application/sparql-results+json' },
         });
         const data = await res.json();
-        const results: Country[] = data.results.bindings
-          .filter((item: any) => item.countryLabel?.value)
-          .map((item: any) => ({
-            id: item.country.value.split('/').pop(),
+        const results: Country[] = (data.results.bindings as WikidataCountryBinding[])
+          .filter((item): item is WikidataCountryBinding & { countryLabel: { value: string } } => Boolean(item.countryLabel?.value))
+          .map((item) => ({
+            id: item.country.value.split('/').pop() ?? '',
             name: item.countryLabel.value,
           }));
         setCountries(results);
