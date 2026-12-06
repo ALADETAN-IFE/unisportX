@@ -42,11 +42,9 @@ const LoginPage = () => {
       });
 
       if (response.data.message === 'User logged in successfully') {
-        toast.success(`Welcome back ${response.data?.data?.username}`)
-        setTimeout(() => {     
-          reduxLogin(dispatch, response.data.data);
-          navigate('/app');
-        }, 2000);
+        toast.success(`Welcome back ${response.data?.data?.username}`);
+        reduxLogin(dispatch, response.data.data);
+        navigate('/app');
       }
     } catch (err) {
       if (axios.isAxiosError(err)) {
