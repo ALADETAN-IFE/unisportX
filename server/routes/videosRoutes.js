@@ -15,6 +15,9 @@ const videoFileFilter = (req, file, cb) => {
 const upload = multer({
   dest: 'uploads/',
   fileFilter: videoFileFilter,
+  limits: {
+    fileSize: 100 * 1024 * 1024, // 100MB limit
+  },
 });
 
 router.post('/upload-youtube', [auth, upload.single('video')], uploadVideo);
