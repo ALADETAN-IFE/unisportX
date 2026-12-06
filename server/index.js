@@ -38,6 +38,14 @@ const corsOptions = {
     methods: ['GET', 'POST', 'DELETE', 'PATCH', 'PUT' ]
 }
 
+app.use((req, res, next) => {
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com http://res.cloudinary.com;"
+  );
+  next();
+});
+
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
@@ -57,15 +65,6 @@ app.use('/', sitemap);
 //   `);
 // });
 
-// Look for code like this and update the policy
-app.use((req, res, next) => {
-    res.setHeader(
-      'Content-Security-Policy',
-      "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com http://res.cloudinary.com;"
-    );
-    next();
-  });
-
 app.get('/', (req, res) => {
   const filePath = path.join(__dirname, 'html', 'baseHtml.html');
   fs.readFile(filePath, 'utf8', (err, html) => {
@@ -75,16 +74,6 @@ app.get('/', (req, res) => {
     }
     res.send(html);
   });
-});
-
-// Handle invalid HTTP methods for existing routes
-app.use('/', (req, res, next) => {
-  const allowedMethods = ['GET', 'POST']; // Add allowed methods as needed
-  if (!allowedMethods.includes(req.method)) {
-    res.status(405).send('Method Not Allowed');
-    return;
-  }
-  next();
 });
 
 // 404 - after all valid routes
