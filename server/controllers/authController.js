@@ -10,7 +10,7 @@ const client = new OAuth2Client(process.env.CLIENT_ID);
 
 exports.signup = async (req, res) => {
   const { username, email, password } = req.body;
-  if (!username || !email || !password) {
+  if (typeof username !== 'string' || typeof email !== 'string' || typeof password !== 'string' || !username.trim() || !email.trim() || !password) {
       return res.status(400).json({ message: 'fill all fields' });
     }
   try {
@@ -65,6 +65,9 @@ exports.signup = async (req, res) => {
 
 exports.login = async (req, res) => {
   const { username, email, password } = req.body;
+  if (typeof password !== 'string' || (!username && !email) || (username && typeof username !== 'string') || (email && typeof email !== 'string')) {
+    return res.status(400).json({ message: 'Valid credentials are required' });
+  }
 
   try {
     const payload = username ? { username: username.toLowerCase() } : { email: email.toLowerCase() };
@@ -224,7 +227,7 @@ exports.logout = async (req, res) => {
 exports.forgotPassword = async (req, res) => {
   const { email } = req.body;
 
-  if (!email) {
+  if (typeof email !== 'string' || !email.trim()) {
     return res.status(400).json({ message: 'Email is required' });
   }
 
@@ -270,7 +273,7 @@ exports.forgotPassword = async (req, res) => {
 exports.resetPassword = async (req, res) => {
   const { token, newPassword } = req.body;
 
-  if (!token || !newPassword) {
+  if (typeof token !== 'string' || typeof newPassword !== 'string' || !token || !newPassword) {
     return res.status(400).json({ message: 'Token and new password are required' });
   }
 
@@ -344,7 +347,7 @@ exports.verifyEmail = async (req, res) => {
 exports.resendVerification = async (req, res) => {
   const { email } = req.body;
 
-  if (!email) {
+  if (typeof email !== 'string' || !email.trim()) {
     return res.status(400).json({ message: 'Email is required' });
   }
 
