@@ -4,7 +4,21 @@ const multer = require('multer');
 const auth = require('../middleware/auth');
 const { uploadVideo, getVideos } = require('../controllers/videoController');
 
-const upload = multer({ dest: 'uploads/' });
+const videoFileFilter = (req, file, cb) => {
+  if (file.mimetype && file.mimetype.startsWith('video/')) {
+    cb(null, true);
+  } else {
+    cb(new Error('Only video files are allowed!'), false);
+  }
+};
+
+const upload = multer({
+  dest: 'uploads/',
+  fileFilter: videoFileFilter,
+  limits: {
+    fileSize: 100 * 1024 * 1024, // 100MB limit
+  },
+});
 
 router.post('/upload-youtube', [auth, upload.single('video')], uploadVideo);
 
