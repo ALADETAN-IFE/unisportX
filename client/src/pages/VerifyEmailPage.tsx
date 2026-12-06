@@ -14,6 +14,8 @@ const VerifyEmailPage: React.FC = () => {
   const [showEmailForm, setShowEmailForm] = useState(false);
 
   useEffect(() => {
+    let redirectTimer: ReturnType<typeof setTimeout> | undefined;
+
     const verifyEmail = async () => {
       try {
         const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/auth/verify-email/${token}`);
@@ -21,13 +23,15 @@ const VerifyEmailPage: React.FC = () => {
         setMessage(response.data.message);
         
         // Redirect to login after 3 seconds
-        setTimeout(() => {
+        redirectTimer = setTimeout(() => {
           navigate('/login');
         }, 3000);
       } catch (error) {
+        setStatus('error');
         if (axios.isAxiosError(error)) {
-          setStatus('error');
           setMessage(error.response?.data?.message || 'Verification failed. Please try again.');
+        } else {
+          setMessage('Verification failed. Please try again.');
         }
       }
     };
@@ -35,6 +39,12 @@ const VerifyEmailPage: React.FC = () => {
     if (token) {
       verifyEmail();
     }
+
+    return () => {
+      if (redirectTimer) {
+        clearTimeout(redirectTimer);
+      }
+    };
   }, [token, navigate]);
 
   const handleResendVerification = () => {
