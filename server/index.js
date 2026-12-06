@@ -10,6 +10,7 @@ const postRoutes = require('./routes/postRoutes');
 const sitemap = require('./routes/sitemap')
 const hipolabsUniRoutes = require('./routes/hipolabsUniRoutes')
 const helmet = require('helmet');
+const { createRateLimiter } = require('./middleware/rateLimit');
 const morgan = require('morgan');
 const { createServer } = require('http');
 const { Server } = require('socket.io');
@@ -54,6 +55,8 @@ app.use((req, res, next) => {
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
+
+app.use('/api', createRateLimiter({ windowMs: 15 * 60 * 1000, max: 300 }));
 
 app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRoutes);
