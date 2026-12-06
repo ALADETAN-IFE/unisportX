@@ -354,12 +354,11 @@ exports.resendVerification = async (req, res) => {
   try {
     const user = await User.findOne({ email: email.toLowerCase() });
     
-    if (!user) {
-      return res.status(404).json({ message: 'User with this email does not exist' });
-    }
-
-    if (user.isVerified) {
-      return res.status(400).json({ message: 'Email is already verified' });
+    if (!user || user.isVerified) {
+      return res.status(200).json({
+        message: 'If your email is registered and unverified, a verification email has been sent.',
+        success: true,
+      });
     }
 
     // Generate new verification token
