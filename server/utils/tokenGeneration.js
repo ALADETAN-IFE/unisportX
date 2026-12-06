@@ -8,16 +8,11 @@ exports.generateToken = (user, res) => {
       },
     };
 
-    console.log("payload:", payload)
-    console.log("user:", user)
-    
     const token = jwt.sign(
         payload,
         process.env.JWT_SECRET,
         { expiresIn: '7d' }
     );
-
-    console.log("token generated", token)
 
     res.cookie('token', token, {
         httpOnly: true,
