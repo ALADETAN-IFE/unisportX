@@ -102,12 +102,15 @@ exports.getPosts = async (req, res) => {
     const postQuery = { isPublic: true };
     const videoQuery = {};
     
-    if (category && category !== 'all') {
+    if (typeof category === 'string' && category && category !== 'all') {
       postQuery.category = category;
       videoQuery.eventType = category;
     }
     
-    if (author) {
+    if (typeof author === 'string' && author) {
+      if (!mongoose.Types.ObjectId.isValid(author)) {
+        return res.status(400).json({ message: 'Invalid author ID' });
+      }
       postQuery.author = author;
       videoQuery.uploadedBy = author;
     }
