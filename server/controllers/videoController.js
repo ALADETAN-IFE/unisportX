@@ -1,4 +1,5 @@
 const fs = require("fs");
+const mongoose = require("mongoose");
 const youtube = require("../config/youtubeAuth"); // Adjust path if needed
 const Video = require("../models/Video");
 const User = require('../models/User');
@@ -196,10 +197,7 @@ exports.uploadVideo = async (req, res) => {
 exports.getVideos = async (req, res) => {
   try {
     const videos = await Video.find().sort({ uploadTime: -1 }).populate('uploadedBy', 'username email profilePicture');
-    if (!videos || videos.length === 0) {
-      return res.status(404).json({ message: 'No videos found', videos: [] });
-    }
-    res.status(200).json({videos});
+    res.status(200).json({ videos: videos || [] });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Something went wrong' });
@@ -209,6 +207,9 @@ exports.getVideos = async (req, res) => {
 exports.getOneVideo = async (req, res) => {
   try {
     const videoId = req.params.id;
+    if (!mongoose.Types.ObjectId.isValid(videoId)) {
+      return res.status(400).json({ message: 'Invalid video ID' });
+    }
     const video = await Video.findById(videoId);
     if (!video) {
       return res.status(404).json({ message: 'Video not found' });

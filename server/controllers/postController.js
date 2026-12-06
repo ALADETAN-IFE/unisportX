@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Post = require('../models/Post');
 const Video = require('../models/Video');
 const cloudinary = require('../config/cloudinary');
@@ -160,6 +161,9 @@ exports.getPosts = async (req, res) => {
 exports.getPost = async (req, res) => {
   try {
     const postId = req.params.postId;
+    if (!mongoose.Types.ObjectId.isValid(postId)) {
+      return res.status(400).json({ message: 'Invalid post ID' });
+    }
     const post = await Post.findById(postId)
       .populate('author', 'username profilePicture')
       .populate('comments.user', 'username profilePicture')
@@ -208,11 +212,13 @@ exports.updatePost = async (req, res) => {
     const updatedPost = await Post.findByIdAndUpdate(
       postId,
       {
-        content: content || post.content,
+        content: content !== undefined ? content : post.content,
         images,
-        tags: tags ? tags.split(',').map(tag => tag.trim()) : post.tags,
+        tags: tags !== undefined
+          ? (typeof tags === 'string' ? tags.split(',').map(tag => tag.trim()).filter(Boolean) : tags)
+          : post.tags,
         category: category || post.category,
-        isPublic: isPublic !== undefined ? isPublic !== 'false' : post.isPublic
+        isPublic: isPublic !== undefined ? isPublic !== 'false' && isPublic !== false : post.isPublic
       },
       { new: true }
     ).populate('author', 'username email');
@@ -243,10 +249,10 @@ exports.deletePost = async (req, res) => {
       return res.status(403).json({ message: 'Not authorized to delete this post' });
     }
 
-    // Delete images from Cloudinary
-    for (const image of post.images) {
-      await cloudinary.uploader.destroy(image.public_id);
-    }
+    // Delete images from Cloudinary without blocking DB deletion if an asset is already missing
+    await Promise.allSettled(
+      post.images.map((image) => cloudinary.uploader.destroy(image.public_id))
+    );
 
     await Post.findByIdAndDelete(postId);
 
@@ -358,6 +364,14 @@ exports.removeComment = async (req, res) => {
     
     if (!post) {
       return res.status(404).json({ message: 'Post not found' });
+    }
+
+    const comment = post.comments.id(commentId);
+    if (!comment) {
+      return res.status(404).json({ message: 'Comment not found' });
+    }
+    if (comment.user.toString() !== userId) {
+      return res.status(403).json({ message: 'Not authorized to delete this comment' });
     }
 
     await post.removeComment(commentId, userId);

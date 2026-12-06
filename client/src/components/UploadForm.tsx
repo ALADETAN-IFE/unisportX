@@ -111,6 +111,8 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
 
   // Fetch universities when country changes
   useEffect(() => {
+    let isCancelled = false;
+
     const loadUniversities = async () => {
       if (!country) {
         setUniversities([]);
@@ -122,20 +124,30 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
       setLoadingUniversities(true);
       try {
         const universitiesData = await fetchUniversities(country);
-        setUniversities(universitiesData);
-        networkError({ isError: false }) 
+        if (!isCancelled) {
+          setUniversities(universitiesData);
+          networkError({ isError: false }) 
+        }
       } catch (err) {
-        setError('Could not load universities.');
-        console.error('Failed to fetch universities', err);
-        if(err instanceof Error && err.message == "Network Error"){
-          networkError({ isError: true }) 
+        if (!isCancelled) {
+          setError('Could not load universities.');
+          console.error('Failed to fetch universities', err);
+          if(err instanceof Error && err.message == "Network Error"){
+            networkError({ isError: true }) 
+          }
         }
       } finally {
-        setLoadingUniversities(false);
+        if (!isCancelled) {
+          setLoadingUniversities(false);
+        }
       }
     };
 
     loadUniversities();
+
+    return () => {
+      isCancelled = true;
+    };
   }, [country]);
 
   const handleSubmit = async (e: React.FormEvent) => {
