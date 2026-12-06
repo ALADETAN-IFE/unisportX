@@ -1,24 +1,11 @@
 import React, { createContext, useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 
-interface Comment {
-  _id: string;
-  user: {
-    _id: string;
-    username: string;
-    profilePicture?: string;
-  };
-  content: string;
-  createdAt: string;
-}
-
 interface SocketContextType {
   socket: Socket | null;
   isConnected: boolean;
   joinPost: (postId: string) => void;
   leavePost: (postId: string) => void;
-  emitNewComment: (postId: string, comment: Comment) => void;
-  emitCommentDeleted: (postId: string, commentId: string) => void;
 }
 
 const SocketContext = createContext<SocketContextType | undefined>(undefined);
@@ -90,25 +77,11 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
     }
   };
 
-  const emitNewComment = (postId: string, comment: Comment) => {
-    if (socket && isConnected) {
-      socket.emit('new-comment', { postId, comment });
-    }
-  };
-
-  const emitCommentDeleted = (postId: string, commentId: string) => {
-    if (socket && isConnected) {
-      socket.emit('comment-deleted', { postId, commentId });
-    }
-  };
-
   const value: SocketContextType = {
     socket,
     isConnected,
     joinPost,
     leavePost,
-    emitNewComment,
-    emitCommentDeleted
   };
 
   return (
