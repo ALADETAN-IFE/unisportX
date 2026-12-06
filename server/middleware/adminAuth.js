@@ -17,8 +17,8 @@ module.exports = async function (req, res, next) {
 
     // Fetch user from DB to check role
     const user = await User.findById(req.user.id);
-    if (!user) {
-      return res.status(401).json({ msg: 'User not found' });
+    if (!user || user.isActive === false) {
+      return res.status(401).json({ msg: 'User not found or deactivated' });
     }
     if (user.role !== 'admin') {
       return res.status(403).json({ msg: 'Admin privileges required' });
