@@ -76,6 +76,16 @@ app.get('/', (req, res) => {
   });
 });
 
+// Handle invalid HTTP methods for existing routes
+app.use('/', (req, res, next) => {
+  const allowedMethods = ['GET', 'POST']; // Add allowed methods as needed
+  if (!allowedMethods.includes(req.method)) {
+    res.status(405).send('Method Not Allowed');
+    return;
+  }
+  next();
+});
+
 // 404 - after all valid routes
 app.use((req, res) => {
   res.status(404).send('Page not found');
