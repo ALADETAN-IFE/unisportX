@@ -7,8 +7,6 @@ exports.sendEmail = async ( to, subject, htmlContent, textContent ) => {
             console.error('Brevo API key or sender email is not configured.');
             return false;
         }
-        console.log(process.env.BREVO_API_KEY)
-        console.log(process.env.BREVO_SENDER_EMAIL)
 
         const response = await axios({
             method: 'POST',
