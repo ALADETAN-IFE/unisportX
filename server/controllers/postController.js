@@ -243,10 +243,10 @@ exports.deletePost = async (req, res) => {
       return res.status(403).json({ message: 'Not authorized to delete this post' });
     }
 
-    // Delete images from Cloudinary
-    for (const image of post.images) {
-      await cloudinary.uploader.destroy(image.public_id);
-    }
+    // Delete images from Cloudinary without blocking DB deletion if an asset is already missing
+    await Promise.allSettled(
+      post.images.map((image) => cloudinary.uploader.destroy(image.public_id))
+    );
 
     await Post.findByIdAndDelete(postId);
 
