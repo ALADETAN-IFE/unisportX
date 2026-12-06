@@ -9,8 +9,8 @@ async function sendWelcomeEmail(email, userName) {
     const videosUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/app/videos'`;
     
     const subject = "Welcome to UniSportX! 🎉";
-    const htmlContent = await generateWelcomeEmailText(userName, videosUrl);
-    const textContent = await generateWelcomeEmailHTML(userName, videosUrl);
+    const htmlContent = await generateWelcomeEmailHTML(userName, videosUrl);
+    const textContent = await generateWelcomeEmailText(userName, videosUrl);
 
     return sendEmail(email, subject, htmlContent, textContent);
 }
