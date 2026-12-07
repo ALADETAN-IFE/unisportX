@@ -26,6 +26,9 @@ exports.deleteUser = async (req, res) => {
     if (!id){
       return res.status(400).json({ message: 'User ID is required' });
     }
+    if (id === req.user.id) {
+      return res.status(400).json({ message: 'Admins cannot delete their own account' });
+    }
     try{
         const user = await User.findByIdAndDelete(id)
         if (!user) {
@@ -44,6 +47,9 @@ exports.toggleUserStatus = async (req, res) => {
   const { isActive } = req.body;
   if (!id) {
     return res.status(400).json({ message: 'User ID is required' });
+  }
+  if (id === req.user.id) {
+    return res.status(400).json({ message: 'Admins cannot change their own active status' });
   }
   if (typeof isActive !== 'boolean') {
     return res.status(400).json({ message: 'isActive boolean is required' });
