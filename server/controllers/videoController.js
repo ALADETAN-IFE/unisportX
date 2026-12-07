@@ -1,4 +1,5 @@
 const fs = require("fs");
+const axios = require("axios");
 const mongoose = require("mongoose");
 const youtube = require("../config/youtubeAuth"); // Adjust path if needed
 const Video = require("../models/Video");
@@ -191,6 +192,120 @@ exports.uploadVideo = async (req, res) => {
       error: "Upload failed", 
       message: "An unexpected error occurred during video upload. Please try again."
     });
+  }
+};
+
+async function getOrCreatePlaylist({ schoolFaculty, eventType, schoolName, year }) {
+  const playlistName = `${schoolFaculty || eventType} (${schoolName}) (${year})`;
+  const playlists = await youtube.playlists.list({
+    part: "snippet",
+    mine: true,
+    maxResults: 50,
+  });
+
+  const existing = playlists.data.items.find(
+    (p) => p.snippet.title === playlistName
+  );
+  if (existing) {
+    return existing.id;
+  }
+
+  const newPlaylist = await youtube.playlists.insert({
+    part: "snippet,status",
+    requestBody: {
+      snippet: {
+        title: playlistName,
+        description: `Playlist for ${schoolFaculty ? `${schoolFaculty} Games` : eventType} (${year})`,
+      },
+      status: {
+        privacyStatus: "unlisted",
+      },
+    },
+  });
+  return newPlaylist.data.id;
+}
+
+exports.initResumableUpload = async (req, res) => {
+  try {
+    const {
+      title,
+      country,
+      schoolName,
+      schoolFaculty,
+      eventType,
+      tags,
+      description,
+      mimeType,
+      fileSize,
+    } = req.body;
+    const userId = req.user.id;
+    const year = new Date().getFullYear();
+
+    if (!title || !country || !schoolName || !description) {
+      return res.status(400).json({ error: "Missing required video metadata fields" });
+    }
+    if (typeof mimeType !== "string" || !mimeType.startsWith("video/")) {
+      return res.status(400).json({ error: "Valid video MIME type is required" });
+    }
+    if (typeof fileSize !== "number" || fileSize <= 0) {
+      return res.status(400).json({ error: "Valid positive fileSize is required" });
+    }
+
+    const existingUser = await User.findById(userId);
+    if (!existingUser) {
+      return res.status(401).json({ error: "User not found" });
+    }
+
+    const playlistId = await getOrCreatePlaylist({
+      schoolFaculty,
+      eventType: eventType || "General",
+      schoolName,
+      year,
+    });
+
+    const { token: accessToken } = await youtube.oauth2Client.getAccessToken();
+    if (!accessToken) {
+      return res.status(500).json({ error: "Failed to acquire YouTube access token" });
+    }
+
+    const parsedTags = Array.isArray(tags)
+      ? tags
+      : tags
+        ? String(tags).split(",").map((t) => t.trim()).filter(Boolean)
+        : [];
+
+    const ytRes = await axios.post(
+      "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+      {
+        snippet: {
+          title,
+          description: description || `School: ${schoolName}`,
+          tags: ["UnisportX", "sportsweek", "university", schoolFaculty, year, schoolName, ...parsedTags].filter(Boolean),
+        },
+        status: {
+          privacyStatus: "unlisted",
+        },
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json; charset=UTF-8",
+          "X-Upload-Content-Length": String(fileSize),
+          "X-Upload-Content-Type": mimeType,
+          ...(req.headers.origin ? { Origin: req.headers.origin } : {}),
+        },
+      }
+    );
+
+    const uploadUrl = ytRes.headers.location;
+    if (!uploadUrl) {
+      return res.status(502).json({ error: "YouTube did not return a resumable upload URL" });
+    }
+
+    res.status(200).json({ success: true, uploadUrl, playlistId });
+  } catch (err) {
+    console.error("Resumable init error:", err?.response?.data || err.message);
+    res.status(500).json({ error: "Failed to initialize resumable YouTube upload" });
   }
 };
 
