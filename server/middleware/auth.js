@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 
-module.exports = function (req, res, next) {
+module.exports = async function (req, res, next) {
   // Get token from cookie
   const token = req.cookies.token;
 
@@ -13,6 +14,10 @@ module.exports = function (req, res, next) {
   // Verify token
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.user.id).select('isActive role');
+    if (!user || user.isActive === false) {
+      return res.status(401).json({ msg: 'Account is inactive or no longer exists' });
+    }
     req.user = decoded.user;
     next();
   } catch (err) {
