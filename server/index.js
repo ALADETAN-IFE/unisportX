@@ -10,6 +10,7 @@ const postRoutes = require('./routes/postRoutes');
 const sitemap = require('./routes/sitemap')
 const hipolabsUniRoutes = require('./routes/hipolabsUniRoutes')
 const helmet = require('helmet');
+const { createRateLimiter } = require('./middleware/rateLimit');
 const morgan = require('morgan');
 const { createServer } = require('http');
 const { Server } = require('socket.io');
@@ -19,6 +20,11 @@ const path = require('path');
 
 // Connect to Database
 // connectDB();
+
+if (!process.env.JWT_SECRET || !process.env.MONGODB_URI) {
+  console.error('Missing required environment variables: JWT_SECRET and MONGODB_URI must be set.');
+  process.exit(1);
+}
 
 const app = express();
 
@@ -49,6 +55,8 @@ app.use((req, res, next) => {
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
+
+app.use('/api', createRateLimiter({ windowMs: 15 * 60 * 1000, max: 300 }));
 
 app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRoutes);
