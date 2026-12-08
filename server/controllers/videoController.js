@@ -309,6 +309,88 @@ exports.initResumableUpload = async (req, res) => {
   }
 };
 
+exports.completeResumableUpload = async (req, res) => {
+  try {
+    const {
+      videoId,
+      playlistId,
+      title,
+      country,
+      schoolName,
+      schoolDepartment,
+      schoolFaculty,
+      schoolCampus,
+      eventType,
+      participants,
+      tags,
+      description,
+    } = req.body;
+    const userId = req.user.id;
+
+    if (typeof videoId !== "string" || !videoId.trim()) {
+      return res.status(400).json({ error: "Valid YouTube videoId is required" });
+    }
+    if (!title || !country || !schoolName || !description) {
+      return res.status(400).json({ error: "Missing required video metadata fields" });
+    }
+
+    const existingUser = await User.findById(userId);
+    if (!existingUser) {
+      return res.status(401).json({ error: "User not found" });
+    }
+
+    if (typeof playlistId === "string" && playlistId.trim()) {
+      await youtube.playlistItems.insert({
+        part: "snippet",
+        requestBody: {
+          snippet: {
+            playlistId: playlistId.trim(),
+            resourceId: {
+              kind: "youtube#video",
+              videoId: videoId.trim(),
+            },
+          },
+        },
+      });
+    }
+
+    let participantsArr = [];
+    if (participants) {
+      try {
+        participantsArr = typeof participants === "string" ? JSON.parse(participants) : participants;
+      } catch {
+        participantsArr = [];
+      }
+    }
+
+    const video = await Video.create({
+      title,
+      country,
+      school: {
+        name: schoolName,
+        department: schoolDepartment,
+        faculty: schoolFaculty,
+        campus: schoolCampus,
+      },
+      eventType: eventType || "General",
+      participants: participantsArr,
+      tags: Array.isArray(tags)
+        ? tags
+        : tags
+          ? String(tags).split(",").map((t) => t.trim()).filter(Boolean)
+          : [],
+      youtubeLink: `https://www.youtube.com/watch?v=${videoId.trim()}`,
+      description,
+      uploadedBy: existingUser._id,
+    });
+
+    res.status(201).json({ success: true, video });
+  } catch (err) {
+    console.error("Resumable complete error:", err?.response?.data || err.message);
+    res.status(500).json({ error: "Failed to finalize resumable YouTube upload" });
+  }
+};
+
 exports.getVideos = async (req, res) => {
   try {
     const videos = await Video.find().sort({ uploadTime: -1 }).populate('uploadedBy', 'username email profilePicture');
