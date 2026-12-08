@@ -66,18 +66,7 @@ const Header = ({darkMode, setDarkMode}: ModeProps) => {
     setShowLogoutConfirm(true);
   };
 
-  // const getToken = () => {
-  //   const cookies = document.cookie.split('; ');
-  //   const tokenCookie = cookies.find(cookie => cookie.startsWith("token="));
-  //   return tokenCookie ? tokenCookie.split('=')[1] : `null ${cookies} hello ${document.cookie}`;
-  // }
-  
-  // const token = getToken();
-  // if (token) {
-  //   console.log('Token is available:', token);
-  // } else {
-  //   console.log('Token is not available', token);
-  // }
+
 
   const handleLogout = async () => {
     try {
