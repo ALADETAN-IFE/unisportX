@@ -36,4 +36,5 @@ const youtube = google.youtube({
   auth: oauth2Client,
 });
 
+youtube.oauth2Client = oauth2Client;
 module.exports = youtube;
