@@ -30,7 +30,17 @@ const app = express();
 
 // Init Middleware
 // Using Helmet as a global middleware
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        imgSrc: ["'self'", 'data:', 'https://res.cloudinary.com', 'http://res.cloudinary.com'],
+      },
+    },
+  })
+);
 
 // Use morgan for request logging. The 'dev' format is good for development.
 app.use(morgan('dev'));
@@ -43,14 +53,6 @@ const corsOptions = {
     exposedHeaders: ['Set-Cookie'],
     methods: ['GET', 'POST', 'DELETE', 'PATCH', 'PUT' ]
 }
-
-app.use((req, res, next) => {
-  res.setHeader(
-    'Content-Security-Policy',
-    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com http://res.cloudinary.com;"
-  );
-  next();
-});
 
 app.use(cors(corsOptions));
 app.use(express.json());
