@@ -102,15 +102,23 @@ exports.getPosts = async (req, res) => {
     const postQuery = { isPublic: true };
     const videoQuery = {};
     
+<<<<<<< HEAD
     if (typeof category === 'string' && category && category !== 'all') {
+=======
+    if (category && category !== 'all') {
+>>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
       postQuery.category = category;
       videoQuery.eventType = category;
     }
     
+<<<<<<< HEAD
     if (typeof author === 'string' && author) {
       if (!mongoose.Types.ObjectId.isValid(author)) {
         return res.status(400).json({ message: 'Invalid author ID' });
       }
+=======
+    if (author) {
+>>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
       postQuery.author = author;
       videoQuery.uploadedBy = author;
     }
