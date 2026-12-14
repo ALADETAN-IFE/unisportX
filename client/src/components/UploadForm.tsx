@@ -169,6 +169,68 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
 
     try {
       setError('')
+<<<<<<< HEAD
+      const formattedEventType =
+        eventType === 'Intra-University' && intraUniversityType
+          ? `${eventType}(${intraUniversityType})`
+          : eventType;
+
+      let fileToUpload: File = videoFile;
+      if (startTime > 0 || (endTime && endTime < duration)) {
+        const trimmedBlob = await getTrimmedBlob();
+        fileToUpload = new File([trimmedBlob], "processed-video.webm", { type: "video/webm" });
+      }
+
+      const mimeType = fileToUpload.type || 'video/mp4';
+
+      const initRes = await customAxios.post('/videos/init-upload', {
+        title,
+        description,
+        country,
+        schoolName,
+        schoolDepartment: schoolDepartment || undefined,
+        schoolFaculty,
+        eventType: formattedEventType,
+        tags,
+        participants: participants || undefined,
+        mimeType,
+        fileSize: fileToUpload.size,
+      });
+
+      const { uploadUrl, playlistId } = initRes.data;
+
+      const ytUploadRes = await axios.put(uploadUrl, fileToUpload, {
+        headers: {
+          'Content-Type': mimeType,
+        },
+        onUploadProgress: (progressEvent) => {
+          if (progressEvent.total) {
+            const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setMessage(`Uploading directly to YouTube: ${percent}%`);
+          }
+        },
+      });
+
+      const videoId = ytUploadRes.data?.id;
+      if (!videoId) {
+        throw new Error('YouTube did not return a video ID');
+      }
+
+      const res = await customAxios.post('/videos/complete-upload', {
+        videoId,
+        playlistId,
+        title,
+        description,
+        country,
+        schoolName,
+        schoolDepartment: schoolDepartment || undefined,
+        schoolFaculty,
+        eventType: formattedEventType,
+        tags,
+        participants: participants || undefined,
+      });
+
+=======
       const formData = new FormData();
       formData.append('title', title);
       formData.append('description', description);
@@ -215,6 +277,7 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
         }
       });
       
+>>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
       console.log('File uploaded successfully:', res.data);
       setMessage('File uploaded successfully!');
       setLoadVideos(true);

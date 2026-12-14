@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const auth = require('../middleware/auth');
-const { uploadVideo, getVideos } = require('../controllers/videoController');
+const { uploadVideo, getVideos, initResumableUpload, completeResumableUpload } = require('../controllers/videoController');
 
 const videoFileFilter = (req, file, cb) => {
   if (file.mimetype && file.mimetype.startsWith('video/')) {
@@ -15,8 +15,13 @@ const videoFileFilter = (req, file, cb) => {
 const upload = multer({
   dest: 'uploads/',
   fileFilter: videoFileFilter,
+  limits: {
+    fileSize: 100 * 1024 * 1024, // 100MB limit
+  },
 });
 
+router.post('/init-upload', auth, initResumableUpload);
+router.post('/complete-upload', auth, completeResumableUpload);
 router.post('/upload-youtube', [auth, upload.single('video')], uploadVideo);
 
 router.get('/get-videos', getVideos);

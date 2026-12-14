@@ -14,6 +14,7 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
+    select: false,
     required: function() {
       return !this.googleId; // Password only required if not a Google user
     },
@@ -33,6 +34,7 @@ const userSchema = new mongoose.Schema({
   },
   verificationToken: {
     type: String,
+    select: false,
     default: undefined
   },
   verificationTokenExpires: {
@@ -41,6 +43,7 @@ const userSchema = new mongoose.Schema({
   },
   resetPasswordToken: {
     type: String,
+    select: false,
     default: undefined
   },
   resetPasswordExpires: {
