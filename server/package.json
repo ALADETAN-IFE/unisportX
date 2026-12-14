@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {
   "name": "unisportx-server",
   "version": "1.0.0",
@@ -40,46 +39,3 @@
     "@types/bcryptjs": "^2.4.6"
   }
 }
-=======
-{
-  "name": "unisportx-server",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "node --test tests/*.test.js",
-    "start": "node init && node index.js",
-    "dev": "node init && nodemon index.js"
-  },
-  "keywords": [
-    "sports",
-    "uni",
-    "university"
-  ],
-  "author": "IfeCodes",
-  "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "axios": "^1.10.0",
-    "bcryptjs": "^3.0.2",
-    "cloudinary": "^2.7.0",
-    "cookie-parser": "^1.4.7",
-    "cors": "^2.8.5",
-    "dotenv": "^16.5.0",
-    "express": "^5.1.0",
-    "google-auth-library": "^10.1.0",
-    "googleapis": "^150.0.1",
-    "helmet": "^8.1.0",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.16.0",
-    "morgan": "^1.10.1",
-    "multer": "^2.0.1",
-    "nodemailer": "^7.0.4",
-    "nodemon": "^3.1.10",
-    "sitemap": "^8.0.0",
-    "socket.io": "^4.8.1"
-  },
-  "devDependencies": {
-    "@types/bcryptjs": "^2.4.6"
-  }
-}
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
