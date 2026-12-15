@@ -1,5 +1,4 @@
 import axios from 'axios';
-import { checkAuth } from '../utils/auth';
 import { forceLogout } from '../utils/user';
 
 const instance = axios.create({
@@ -7,14 +6,17 @@ const instance = axios.create({
   withCredentials: true,
 });
 
-instance.interceptors.request.use(async (config) => {
-    const isAuthenticated = await checkAuth();
-  if (!isAuthenticated) {
-      forceLogout();
-    window.location.href = '/login?expired=1';
-    throw new axios.Cancel('Session expired');
+instance.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      await forceLogout();
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login?expired=1';
+      }
+    }
+    return Promise.reject(error);
   }
-  return config;
-});
+);
 
 export default instance;
