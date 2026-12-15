@@ -39,6 +39,13 @@ exports.createPost = async (req, res) => {
     const { content, tags, category, isPublic } = req.body;
     const userId = req.user.id;
 
+    const allowedCategories = ['sports', 'general', 'achievement', 'training', 'competition'];
+    if (category && !allowedCategories.includes(category)) {
+      return res.status(400).json({ message: 'Invalid post category' });
+    }
+    if (typeof content === 'string' && content.length > 2000) {
+      return res.status(400).json({ message: 'Post content must be 2000 characters or fewer' });
+    }
     if (!content && (!req.file && !req.files)) {
       return res.status(400).json({ message: 'Post content or image is required' });
     }
