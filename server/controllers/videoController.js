@@ -401,7 +401,8 @@ exports.getVideos = async (req, res) => {
         .sort({ uploadTime: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
-        .populate('uploadedBy', 'username email profilePicture'),
+        .populate('uploadedBy', 'username email profilePicture')
+        .lean(),
       Video.countDocuments(),
     ]);
 
@@ -423,7 +424,7 @@ exports.getOneVideo = async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
       return res.status(400).json({ message: 'Invalid video ID' });
     }
-    const video = await Video.findById(videoId);
+    const video = await Video.findById(videoId).lean();
     if (!video) {
       return res.status(404).json({ message: 'Video not found' });
     }

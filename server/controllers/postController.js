@@ -130,6 +130,7 @@ exports.getPosts = async (req, res) => {
         .populate('uploadedBy', 'username email profilePicture')
         .sort({ uploadTime: -1 })
         .limit(fetchWindow)
+        .lean()
     ]);
 
     const posts = rawPosts.map((p) => ({
