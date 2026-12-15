@@ -169,7 +169,6 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
 
     try {
       setError('')
-<<<<<<< HEAD
       const formattedEventType =
         eventType === 'Intra-University' && intraUniversityType
           ? `${eventType}(${intraUniversityType})`
@@ -230,54 +229,6 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
         participants: participants || undefined,
       });
 
-=======
-      const formData = new FormData();
-      formData.append('title', title);
-      formData.append('description', description);
-      formData.append('country', country);
-      formData.append('schoolName', schoolName);
-      if(schoolDepartment){
-        formData.append('schoolDepartment', schoolDepartment);
-      }
-      formData.append('schoolFaculty', schoolFaculty);
-      // formData.append('schoolCampus', schoolCampus);
-      // Format event type for Intra-University
-      let formattedEventType; 
-      if(eventType === 'Intra-University' && intraUniversityType){ 
-         formattedEventType =`${eventType}(${intraUniversityType})` 
-      } else{
-        formattedEventType = eventType
-      }
-    
-      formData.append('eventType', formattedEventType);
-      
-      formData.append('tags', tags);
-      if (participants) {
-        formData.append('participants', participants);
-      }
-      // formData.append('video', file);
-
-      // Use trimmed video if trimming is applied
-      if (startTime > 0 || (endTime && endTime < duration)) {
-        const trimmedBlob = await getTrimmedBlob();
-        const processedFile = new File([trimmedBlob], "processed-video.webm", { type: "video/webm" });
-        formData.append('video', processedFile);
-      } else {
-        formData.append('video', videoFile);
-      }
-
-      // Add thumbnail if available
-      if (thumbnail) {
-        formData.append('thumbnail', thumbnail);
-      }
-
-      const res = await customAxios.post(`/videos/upload-youtube`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        }
-      });
-      
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
       console.log('File uploaded successfully:', res.data);
       setMessage('File uploaded successfully!');
       setLoadVideos(true);
