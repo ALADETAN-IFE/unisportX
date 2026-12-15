@@ -241,8 +241,16 @@ exports.initResumableUpload = async (req, res) => {
     const userId = req.user.id;
     const year = new Date().getFullYear();
 
-    if (!title || !country || !schoolName || !description) {
+    if (
+      typeof title !== "string" || !title.trim() ||
+      typeof country !== "string" || !country.trim() ||
+      typeof schoolName !== "string" || !schoolName.trim() ||
+      typeof description !== "string" || !description.trim()
+    ) {
       return res.status(400).json({ error: "Missing required video metadata fields" });
+    }
+    if (title.trim().length > 150 || description.trim().length > 5000) {
+      return res.status(400).json({ error: "Video title or description exceeds allowed length" });
     }
     if (typeof mimeType !== "string" || !mimeType.startsWith("video/")) {
       return res.status(400).json({ error: "Valid video MIME type is required" });
