@@ -37,6 +37,10 @@ const videoSchema = new mongoose.Schema({
   uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 });
 
+videoSchema.index({ uploadTime: -1 });
+videoSchema.index({ uploadedBy: 1, uploadTime: -1 });
+videoSchema.index({ 'school.faculty': 1, uploadTime: -1 });
+
 module.exports = mongoose.model('Video', videoSchema);
 
   // 'Arts',
