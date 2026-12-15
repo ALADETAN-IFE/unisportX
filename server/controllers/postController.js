@@ -115,28 +115,30 @@ exports.getPosts = async (req, res) => {
       videoQuery.uploadedBy = author;
     }
 
-    // Fetch posts and videos in parallel
+    const fetchWindow = page * limit;
+
+    // Fetch enough items from both collections to merge and slice accurately
     const [posts, videos] = await Promise.all([
       Post.find(postQuery)
         .populate('author', 'username email profilePicture')
         .populate('comments.user', 'username profilePicture')
         .populate('likes.user', 'username')
         .sort({ createdAt: -1 })
-        .skip((page - 1) * limit)
-        .limit(limit),
+        .limit(fetchWindow),
       Video.find(videoQuery)
         .populate('uploadedBy', 'username email profilePicture')
         .sort({ uploadTime: -1 })
-        .skip((page - 1) * limit)
-        .limit(limit)
+        .limit(fetchWindow)
     ]);
 
-    // Combine and sort by creation date
-    const combinedFeed = [...posts, ...videos].sort((a, b) => {
-      const dateA = a.createdAt || a.uploadTime;
-      const dateB = b.createdAt || b.uploadTime;
-      return new Date(dateB) - new Date(dateA);
-    });
+    // Combine, sort by creation date, and slice the requested page
+    const combinedFeed = [...posts, ...videos]
+      .sort((a, b) => {
+        const dateA = a.createdAt || a.uploadTime;
+        const dateB = b.createdAt || b.uploadTime;
+        return new Date(dateB) - new Date(dateA);
+      })
+      .slice((page - 1) * limit, fetchWindow);
 
     // Get total counts
     const [totalPosts, totalVideos] = await Promise.all([
