@@ -101,6 +101,15 @@ app.use((req, res) => {
   res.status(404).send('Page not found');
 });
 
+// Centralized error handler
+app.use((err, req, res, next) => {
+  if (err && err.name === 'MulterError') {
+    return res.status(400).json({ message: err.message });
+  }
+  console.error('Unhandled error:', err);
+  res.status(err?.status || 500).json({ message: err?.message || 'Internal server error' });
+});
+
 const server = require('http').createServer(app);
 
 // Initialize Socket.IO
