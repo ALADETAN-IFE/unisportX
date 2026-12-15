@@ -118,18 +118,25 @@ exports.getPosts = async (req, res) => {
     const fetchWindow = page * limit;
 
     // Fetch enough items from both collections to merge and slice accurately
-    const [posts, videos] = await Promise.all([
+    const [rawPosts, videos] = await Promise.all([
       Post.find(postQuery)
         .populate('author', 'username email profilePicture')
         .populate('comments.user', 'username profilePicture')
         .populate('likes.user', 'username')
         .sort({ createdAt: -1 })
-        .limit(fetchWindow),
+        .limit(fetchWindow)
+        .lean(),
       Video.find(videoQuery)
         .populate('uploadedBy', 'username email profilePicture')
         .sort({ uploadTime: -1 })
         .limit(fetchWindow)
     ]);
+
+    const posts = rawPosts.map((p) => ({
+      ...p,
+      likeCount: p.likes?.length || 0,
+      commentCount: p.comments?.length || 0,
+    }));
 
     // Combine, sort by creation date, and slice the requested page
     const combinedFeed = [...posts, ...videos]
@@ -405,7 +412,7 @@ exports.getUserPosts = async (req, res) => {
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 10;
 
-    const posts = await Post.find({ 
+    const rawUserPosts = await Post.find({ 
       author: userId,
       isPublic: true 
     })
@@ -414,7 +421,14 @@ exports.getUserPosts = async (req, res) => {
       .populate('likes.user', 'username')
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
-      .limit(limit);
+      .limit(limit)
+      .lean();
+
+    const posts = rawUserPosts.map((p) => ({
+      ...p,
+      likeCount: p.likes?.length || 0,
+      commentCount: p.comments?.length || 0,
+    }));
 
     const total = await Post.countDocuments({ 
       author: userId,
