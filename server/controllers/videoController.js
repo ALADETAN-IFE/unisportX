@@ -393,8 +393,24 @@ exports.completeResumableUpload = async (req, res) => {
 
 exports.getVideos = async (req, res) => {
   try {
-    const videos = await Video.find().sort({ uploadTime: -1 }).populate('uploadedBy', 'username email profilePicture');
-    res.status(200).json({ videos: videos || [] });
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 50));
+
+    const [videos, totalVideos] = await Promise.all([
+      Video.find()
+        .sort({ uploadTime: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .populate('uploadedBy', 'username email profilePicture'),
+      Video.countDocuments(),
+    ]);
+
+    res.status(200).json({
+      videos: videos || [],
+      currentPage: page,
+      totalPages: Math.ceil(totalVideos / limit),
+      totalVideos,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Something went wrong' });
