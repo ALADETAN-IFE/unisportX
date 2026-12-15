@@ -13,6 +13,12 @@ exports.signup = async (req, res) => {
   if (typeof username !== 'string' || typeof email !== 'string' || typeof password !== 'string' || !username.trim() || !email.trim() || !password) {
       return res.status(400).json({ message: 'fill all fields' });
     }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return res.status(400).json({ message: 'Please provide a valid email address' });
+    }
+  if (password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters long' });
+    }
   try {
     const normalizedEmail = email.toLowerCase();
     let user = await User.findOne({ email: normalizedEmail });
@@ -276,6 +282,9 @@ exports.resetPassword = async (req, res) => {
 
   if (typeof token !== 'string' || typeof newPassword !== 'string' || !token || !newPassword) {
     return res.status(400).json({ message: 'Token and new password are required' });
+  }
+  if (newPassword.length < 6) {
+    return res.status(400).json({ message: 'Password must be at least 6 characters long' });
   }
 
   try {
