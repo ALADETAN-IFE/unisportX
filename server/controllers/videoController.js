@@ -1,8 +1,5 @@
 const fs = require("fs");
-<<<<<<< HEAD
 const axios = require("axios");
-=======
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
 const mongoose = require("mongoose");
 const youtube = require("../config/youtubeAuth"); // Adjust path if needed
 const Video = require("../models/Video");
@@ -198,7 +195,6 @@ exports.uploadVideo = async (req, res) => {
   }
 };
 
-<<<<<<< HEAD
 async function getOrCreatePlaylist({ schoolFaculty, eventType, schoolName, year }) {
   const playlistName = `${schoolFaculty || eventType} (${schoolName}) (${year})`;
   const playlists = await youtube.playlists.list({
@@ -395,8 +391,6 @@ exports.completeResumableUpload = async (req, res) => {
   }
 };
 
-=======
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
 exports.getVideos = async (req, res) => {
   try {
     const videos = await Video.find().sort({ uploadTime: -1 }).populate('uploadedBy', 'username email profilePicture');
