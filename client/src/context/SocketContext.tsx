@@ -20,7 +20,10 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
 
   useEffect(() => {
     // Create socket connection
-    const serverUrl = import.meta.env.VITE_SERVER_URL2 || 'http://localhost:5000';
+    const serverUrl =
+      import.meta.env.VITE_SERVER_URL2 ||
+      import.meta.env.VITE_SERVER_URL?.replace(/\/api\/?$/, '') ||
+      'http://localhost:5000';
     // console.log('Connecting to Socket.IO server:', serverUrl);
     
     const newSocket = io(serverUrl, {
