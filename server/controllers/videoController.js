@@ -1,8 +1,5 @@
 const fs = require("fs");
-<<<<<<< HEAD
 const axios = require("axios");
-=======
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
 const mongoose = require("mongoose");
 const youtube = require("../config/youtubeAuth"); // Adjust path if needed
 const Video = require("../models/Video");
@@ -198,7 +195,6 @@ exports.uploadVideo = async (req, res) => {
   }
 };
 
-<<<<<<< HEAD
 async function getOrCreatePlaylist({ schoolFaculty, eventType, schoolName, year }) {
   const playlistName = `${schoolFaculty || eventType} (${schoolName}) (${year})`;
   const playlists = await youtube.playlists.list({
@@ -245,8 +241,16 @@ exports.initResumableUpload = async (req, res) => {
     const userId = req.user.id;
     const year = new Date().getFullYear();
 
-    if (!title || !country || !schoolName || !description) {
+    if (
+      typeof title !== "string" || !title.trim() ||
+      typeof country !== "string" || !country.trim() ||
+      typeof schoolName !== "string" || !schoolName.trim() ||
+      typeof description !== "string" || !description.trim()
+    ) {
       return res.status(400).json({ error: "Missing required video metadata fields" });
+    }
+    if (title.trim().length > 150 || description.trim().length > 5000) {
+      return res.status(400).json({ error: "Video title or description exceeds allowed length" });
     }
     if (typeof mimeType !== "string" || !mimeType.startsWith("video/")) {
       return res.status(400).json({ error: "Valid video MIME type is required" });
@@ -395,12 +399,27 @@ exports.completeResumableUpload = async (req, res) => {
   }
 };
 
-=======
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
 exports.getVideos = async (req, res) => {
   try {
-    const videos = await Video.find().sort({ uploadTime: -1 }).populate('uploadedBy', 'username email profilePicture');
-    res.status(200).json({ videos: videos || [] });
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 50));
+
+    const [videos, totalVideos] = await Promise.all([
+      Video.find()
+        .sort({ uploadTime: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .populate('uploadedBy', 'username email profilePicture')
+        .lean(),
+      Video.countDocuments(),
+    ]);
+
+    res.status(200).json({
+      videos: videos || [],
+      currentPage: page,
+      totalPages: Math.ceil(totalVideos / limit),
+      totalVideos,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Something went wrong' });
@@ -413,7 +432,7 @@ exports.getOneVideo = async (req, res) => {
     if (!mongoose.Types.ObjectId.isValid(videoId)) {
       return res.status(400).json({ message: 'Invalid video ID' });
     }
-    const video = await Video.findById(videoId);
+    const video = await Video.findById(videoId).lean();
     if (!video) {
       return res.status(404).json({ message: 'Video not found' });
     }

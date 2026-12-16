@@ -83,3 +83,6 @@ jobs:
 
       - name: Syntax check
         run: find . -path ./node_modules -prune -o -name '*.js' -exec node --check {} +
+
+      - name: Run smoke tests
+        run: node --test

@@ -10,12 +10,14 @@ const client = new OAuth2Client(process.env.CLIENT_ID);
 
 exports.signup = async (req, res) => {
   const { username, email, password } = req.body;
-<<<<<<< HEAD
   if (typeof username !== 'string' || typeof email !== 'string' || typeof password !== 'string' || !username.trim() || !email.trim() || !password) {
-=======
-  if (!username || !email || !password) {
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
       return res.status(400).json({ message: 'fill all fields' });
+    }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return res.status(400).json({ message: 'Please provide a valid email address' });
+    }
+  if (password.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters long' });
     }
   try {
     const normalizedEmail = email.toLowerCase();
@@ -69,36 +71,23 @@ exports.signup = async (req, res) => {
 
 exports.login = async (req, res) => {
   const { username, email, password } = req.body;
-<<<<<<< HEAD
   if (typeof password !== 'string' || (!username && !email) || (username && typeof username !== 'string') || (email && typeof email !== 'string')) {
     return res.status(400).json({ message: 'Valid credentials are required' });
   }
-=======
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
 
   try {
     const payload = username ? { username: username.toLowerCase() } : { email: email.toLowerCase() };
     if (!payload.username && !payload.email) {
       return res.status(400).json({ message: 'Username or email is required' });
     }
-<<<<<<< HEAD
     const user = await User.findOne(payload).select('+password');
     if (!user) {
       return res.status(400).json({ message: 'Invalid credentials.' });
-=======
-    const user = await User.findOne(payload);
-    if (!user) {
-      return res.status(400).json({ message: 'This account doesn’t exist.' });
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-<<<<<<< HEAD
       return res.status(400).json({ message: 'Invalid credentials.' });
-=======
-      return res.status(400).json({ message: 'Your password is incorrect or this account doesn’t exist.' });
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
     }
 
     if(user.isVerified == false){
@@ -235,12 +224,8 @@ exports.logout = async (req, res) => {
     httpOnly: true,
     expires: new Date(0),
     secure: process.env.NODE_ENV === 'production',
-<<<<<<< HEAD
     sameSite: process.env.NODE_ENV === 'production' ? 'None' : 'strict',
     path: '/',
-=======
-    sameSite: 'strict'
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
   });
   
   res.json({ success: true, msg: 'Logged out successfully' });
@@ -249,11 +234,7 @@ exports.logout = async (req, res) => {
 exports.forgotPassword = async (req, res) => {
   const { email } = req.body;
 
-<<<<<<< HEAD
   if (typeof email !== 'string' || !email.trim()) {
-=======
-  if (!email) {
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
     return res.status(400).json({ message: 'Email is required' });
   }
 
@@ -299,12 +280,11 @@ exports.forgotPassword = async (req, res) => {
 exports.resetPassword = async (req, res) => {
   const { token, newPassword } = req.body;
 
-<<<<<<< HEAD
   if (typeof token !== 'string' || typeof newPassword !== 'string' || !token || !newPassword) {
-=======
-  if (!token || !newPassword) {
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
     return res.status(400).json({ message: 'Token and new password are required' });
+  }
+  if (newPassword.length < 6) {
+    return res.status(400).json({ message: 'Password must be at least 6 characters long' });
   }
 
   try {
@@ -377,31 +357,18 @@ exports.verifyEmail = async (req, res) => {
 exports.resendVerification = async (req, res) => {
   const { email } = req.body;
 
-<<<<<<< HEAD
   if (typeof email !== 'string' || !email.trim()) {
-=======
-  if (!email) {
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
     return res.status(400).json({ message: 'Email is required' });
   }
 
   try {
     const user = await User.findOne({ email: email.toLowerCase() });
     
-<<<<<<< HEAD
     if (!user || user.isVerified) {
       return res.status(200).json({
         message: 'If your email is registered and unverified, a verification email has been sent.',
         success: true,
       });
-=======
-    if (!user) {
-      return res.status(404).json({ message: 'User with this email does not exist' });
-    }
-
-    if (user.isVerified) {
-      return res.status(400).json({ message: 'Email is already verified' });
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
     }
 
     // Generate new verification token
