@@ -30,7 +30,6 @@ const app = express();
 
 // Init Middleware
 // Using Helmet as a global middleware
-<<<<<<< HEAD
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -42,33 +41,24 @@ app.use(
     },
   })
 );
-=======
-app.use(helmet());
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
 
 // Use morgan for request logging. The 'dev' format is good for development.
 app.use(morgan('dev'));
 
 // Configure CORS for multiple environments
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 const corsOptions = {
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
     exposedHeaders: ['Set-Cookie'],
     methods: ['GET', 'POST', 'DELETE', 'PATCH', 'PUT' ]
 }
 
-<<<<<<< HEAD
-=======
-app.use((req, res, next) => {
-  res.setHeader(
-    'Content-Security-Policy',
-    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com http://res.cloudinary.com;"
-  );
-  next();
-});
-
->>>>>>> 232ac7ef58846b550560931e2637a6aeacd4ec6c
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
@@ -114,6 +104,15 @@ app.use('/', (req, res, next) => {
 // 404 - after all valid routes
 app.use((req, res) => {
   res.status(404).send('Page not found');
+});
+
+// Centralized error handler
+app.use((err, req, res, next) => {
+  if (err && err.name === 'MulterError') {
+    return res.status(400).json({ message: err.message });
+  }
+  console.error('Unhandled error:', err);
+  res.status(err?.status || 500).json({ message: err?.message || 'Internal server error' });
 });
 
 const server = require('http').createServer(app);

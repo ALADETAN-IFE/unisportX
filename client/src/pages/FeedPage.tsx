@@ -57,10 +57,12 @@ const FeedPage = () => {
     fetchPosts(1, false);
   }, [category]);
 
-  // Auto-refresh posts every 30 seconds
+  // Auto-refresh posts every 30 seconds when tab is visible
   useEffect(() => {
     const interval = setInterval(() => {
-      fetchPosts(1, false);
+      if (!document.hidden) {
+        fetchPosts(1, false);
+      }
     }, 30000); // 30 seconds
 
     // Cleanup interval on component unmount
