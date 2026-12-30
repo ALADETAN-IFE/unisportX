@@ -1,5 +1,6 @@
 import React, { createContext, useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
+import logger from '../utils/logger';
 
 interface SocketContextType {
   socket: Socket | null;
@@ -37,12 +38,12 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
 
     // Connection event handlers
     newSocket.on('connect', () => {
-      console.log('Connected to Socket.IO server');
+      logger.debug('Connected to Socket.IO server');
       setIsConnected(true);
     });
 
     newSocket.on('disconnect', () => {
-      console.log('Disconnected from Socket.IO server');
+      logger.debug('Disconnected from Socket.IO server');
       setIsConnected(false);
     });
 
