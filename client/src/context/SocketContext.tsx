@@ -48,17 +48,16 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
     });
 
     newSocket.on('connect_error', (error) => {
-      console.error('Socket.IO connection error:', error);
-      console.error('Error message:', error.message);
+      logger.error('Socket.IO connection error:', error.message);
       setIsConnected(false);
     });
 
     newSocket.on('reconnect_attempt', (attemptNumber) => {
-      console.log(`Socket.IO reconnection attempt ${attemptNumber}`);
+      logger.debug(`Socket.IO reconnection attempt ${attemptNumber}`);
     });
 
     newSocket.on('reconnect_failed', () => {
-      console.error('Socket.IO reconnection failed');
+      logger.error('Socket.IO reconnection failed');
     });
 
     setSocket(newSocket);
