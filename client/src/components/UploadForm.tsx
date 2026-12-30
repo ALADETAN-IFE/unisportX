@@ -218,7 +218,7 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
         participants: participants || undefined,
       });
 
-      console.log('File uploaded successfully:', res.data);
+      void res;
       setMessage('File uploaded successfully!');
       setLoadVideos(true);
       toast.success('Video uploaded successfully!');
