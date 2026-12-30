@@ -39,3 +39,25 @@ test('createRateLimiter returns 429 with custom message when max is exceeded', (
   assert.equal(blockedRes.statusCode, 429);
   assert.deepEqual(blockedRes.body, { message: 'Slow down!' });
 });
+
+test('createRateLimiter resets counter after windowMs elapses', () => {
+  const origNow = Date.now;
+  let fakeNow = 1_000_000;
+  Date.now = () => fakeNow;
+
+  try {
+    const limiter = createRateLimiter({ windowMs: 1_000, max: 1 });
+    let nextCalls = 0;
+
+    limiter({ ip: '10.0.0.3' }, createMockRes(), () => { nextCalls += 1; });
+    const blockedRes = createMockRes();
+    limiter({ ip: '10.0.0.3' }, blockedRes, () => { nextCalls += 1; });
+    assert.equal(blockedRes.statusCode, 429);
+
+    fakeNow += 1_500;
+    limiter({ ip: '10.0.0.3' }, createMockRes(), () => { nextCalls += 1; });
+    assert.equal(nextCalls, 2);
+  } finally {
+    Date.now = origNow;
+  }
+});
