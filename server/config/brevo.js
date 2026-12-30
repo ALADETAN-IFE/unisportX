@@ -1,5 +1,6 @@
 const axios = require('axios');
 require('dotenv').config();
+const logger = require('../utils/logger');
 
 exports.sendEmail = async ( to, subject, htmlContent, textContent ) => {
     try {
@@ -30,7 +31,7 @@ exports.sendEmail = async ( to, subject, htmlContent, textContent ) => {
             }
         });
 
-        console.log('Email sent successfully:', response.data);
+        logger.info('Email sent successfully:', response.data?.messageId || 'ok');
         return true;
         } catch (error) {
           // Enhanced error logging
