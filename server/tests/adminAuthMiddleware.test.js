@@ -19,3 +19,17 @@ test('adminAuth returns 401 when token cookie is missing', async () => {
   assert.equal(res.statusCode, 401);
   assert.deepEqual(res.body, { msg: 'No token, authorization denied' });
 });
+
+test('adminAuth returns 403 when user role is not admin', async () => {
+  const adminAuth = loadWithMocks('server/middleware/adminAuth.js', {
+    jsonwebtoken: { verify: () => ({ user: { id: 'u1' } }) },
+    '../models/User': { findById: async () => ({ _id: 'u1', isActive: true, role: 'user' }) },
+  });
+
+  const req = { cookies: { token: 'valid' } };
+  const res = createMockRes();
+  await adminAuth(req, res, () => {});
+
+  assert.equal(res.statusCode, 403);
+  assert.deepEqual(res.body, { msg: 'Admin privileges required' });
+});
