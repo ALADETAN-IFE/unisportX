@@ -1,12 +1,13 @@
 const mongoose = require('mongoose');
 require("dotenv").config();
+const logger = require('../utils/logger');
 
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
-    console.log('MongoDB Connected...');
+    logger.info('MongoDB Connected...');
   } catch (err) {
-    console.error("DB ERROR", err.message);
+    logger.error("DB ERROR", err.message);
     process.exit(1);
   }
 };
