@@ -149,7 +149,7 @@ io.on('connection', (socket) => {
   // Leave a post room
   socket.on('leave-post', (postId) => {
     socket.leave(`post-${postId}`);
-    console.log(`User ${socket.id} left post room: post-${postId}`);
+    logger.debug(`User ${socket.id} left post room: post-${postId}`);
   });
 
   // Handle disconnection
