@@ -73,17 +73,6 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
     // setError,
   } = useVideoEditor();
 
-  // Debug logging for video preview
-  useEffect(() => {
-    if (videoFile) {
-      console.log('Video preview debug:', { 
-        videoFile: !!videoFile, 
-        previewUrl: !!previewUrl, 
-        videoFileName: videoFile?.name 
-      });
-    }
-  }, [videoFile, previewUrl]);
-
 
   // Fetch countries on component mount
   useEffect(() => {
