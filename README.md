@@ -74,7 +74,8 @@ npm run dev
 ```bash
 cd server
 npm install
-npm start
+npm run dev   # development with nodemon
+# npm start   # production
 ```
 
 ### Environment Variables
