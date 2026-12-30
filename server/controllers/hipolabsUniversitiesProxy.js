@@ -10,7 +10,6 @@ exports.universitiesProxy = async (req, res) => {
     const response = await axios.get('http://universities.hipolabs.com/search', {
       params: { country: country.trim() },
     });
-    console.log("country:", country)
     res.json(response.data);
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch universities' });

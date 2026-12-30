@@ -74,27 +74,37 @@ npm run dev
 ```bash
 cd server
 npm install
-npm start
+npm run dev   # development with nodemon
+# npm start   # production
 ```
 
 ### Environment Variables
 
-#### Frontend (.env)
+#### Frontend (`client/.env`)
+See `client/.env.example` for the full template.
 ```env
-VITE_SERVER_URL=http://localhost:5000
+VITE_SERVER_URL=http://localhost:5000/api
+VITE_SERVER_URL2=http://localhost:5000
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 ```
 
-#### Backend (.env)
+#### Backend (`server/.env`)
+See `server/.env.example` for the full template.
 ```env
 PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:3000
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
+BREVO_API_KEY=your_brevo_api_key
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 YOUTUBE_CLIENT_ID=your_youtube_client_id
 YOUTUBE_CLIENT_SECRET=your_youtube_client_secret
 YOUTUBE_REDIRECT_URI=your_youtube_redirect_uri
+YOUTUBE_REFRESH_TOKEN=your_youtube_refresh_token
+GOOGLE_CLIENT_ID=your_google_oauth_client_id
 ```
 
 ## 🏗️ Project Structure
@@ -122,26 +132,36 @@ unisportX/
 
 ## 🔧 API Endpoints
 
+All API routes are mounted under `/api` and protected by global rate limiting (300 requests / 15 min), with stricter auth rate limiting (20 requests / 15 min).
+
 ### Authentication
-- `POST /auth/signup` - User registration
-- `POST /auth/login` - User login
-- `POST /auth/logout` - User logout
-- `POST /auth/forgot-password` - Password reset request
-- `POST /auth/reset-password` - Password reset
+- `POST /api/auth/signup` - User registration
+- `POST /api/auth/login` - User login
+- `POST /api/auth/logout` - User logout
+- `GET /api/auth/check` - Verify session cookie
+- `POST /api/auth/google` - Google OAuth ID token login
+- `POST /api/auth/verify-email` - Verify email token
+- `POST /api/auth/resend-verification` - Resend verification email
+- `POST /api/auth/forgot-password` - Password reset request
+- `POST /api/auth/reset-password` - Password reset
 
 ### Posts
-- `GET /posts` - Get all posts
-- `POST /posts` - Create new post
-- `PUT /posts/:id` - Update post
-- `DELETE /posts/:id` - Delete post
-- `POST /posts/:id/react` - Add reaction
-- `DELETE /posts/:id/react` - Remove reaction
-- `POST /posts/:id/comments` - Add comment
-- `DELETE /posts/:id/comments/:commentId` - Delete comment
+- `GET /api/posts` - Get paginated posts and videos feed
+- `GET /api/posts/:id` - Get single post
+- `POST /api/posts` - Create new post
+- `PUT /api/posts/:id` - Update post
+- `DELETE /api/posts/:id` - Delete post
+- `POST /api/posts/:id/react` - Add reaction
+- `DELETE /api/posts/:id/react` - Remove reaction
+- `POST /api/posts/:id/comments` - Add comment
+- `DELETE /api/posts/:id/comments/:commentId` - Delete comment
 
 ### Videos
-- `GET /videos` - Get all videos
-- `POST /videos/upload-youtube` - Upload video to YouTube
+- `GET /api/videos` - Get paginated videos
+- `GET /api/videos/:id` - Get single video
+- `POST /api/videos/init-upload` - Initialize direct resumable YouTube upload session
+- `POST /api/videos/complete-upload` - Finalize resumable upload and persist video metadata
+- `POST /api/videos/upload-youtube` - Legacy server-proxied YouTube upload
 
 ## 🎨 UI Components
 

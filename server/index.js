@@ -14,6 +14,7 @@ const { createRateLimiter } = require('./middleware/rateLimit');
 const morgan = require('morgan');
 const { createServer } = require('http');
 const { Server } = require('socket.io');
+const logger = require('./utils/logger');
 
 const fs = require('fs');
 const path = require('path');
@@ -137,36 +138,36 @@ app.set('io', io);
 
 // Socket.IO connection handling
 io.on('connection', (socket) => {
-  console.log('User connected:', socket.id);
+  logger.debug('User connected:', socket.id);
 
   // Join a post room for real-time comments
   socket.on('join-post', (postId) => {
     socket.join(`post-${postId}`);
-    console.log(`User ${socket.id} joined post room: post-${postId}`);
+    logger.debug(`User ${socket.id} joined post room: post-${postId}`);
   });
 
   // Leave a post room
   socket.on('leave-post', (postId) => {
     socket.leave(`post-${postId}`);
-    console.log(`User ${socket.id} left post room: post-${postId}`);
+    logger.debug(`User ${socket.id} left post room: post-${postId}`);
   });
 
   // Handle disconnection
   socket.on('disconnect', () => {
-    console.log('User disconnected:', socket.id);
+    logger.debug('User disconnected:', socket.id);
   });
 });
 
 // Log Socket.IO server status
-console.log('Socket.IO server initialized on path: /socket.io/');
+logger.info('Socket.IO server initialized on path: /socket.io/');
 
 const port = process.env.PORT || 5000;
 
 // Start server only after DB connection
 connectDB().then(() => {
-  server.listen(port, () => console.log(`Server started on port ${port}`));
+  server.listen(port, () => logger.info(`Server started on port ${port}`));
 }).catch(() => {
-  console.error('Failed to connect to MongoDB. Server not started.');
+  logger.error('Failed to connect to MongoDB. Server not started.');
   process.exit(1);
 });
 

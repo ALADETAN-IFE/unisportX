@@ -73,17 +73,6 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
     // setError,
   } = useVideoEditor();
 
-  // Debug logging for video preview
-  useEffect(() => {
-    if (videoFile) {
-      console.log('Video preview debug:', { 
-        videoFile: !!videoFile, 
-        previewUrl: !!previewUrl, 
-        videoFileName: videoFile?.name 
-      });
-    }
-  }, [videoFile, previewUrl]);
-
 
   // Fetch countries on component mount
   useEffect(() => {
@@ -229,7 +218,7 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
         participants: participants || undefined,
       });
 
-      console.log('File uploaded successfully:', res.data);
+      void res;
       setMessage('File uploaded successfully!');
       setLoadVideos(true);
       toast.success('Video uploaded successfully!');
@@ -525,16 +514,11 @@ const UploadForm = ({ setLoadVideos, onSuccess }: { setLoadVideos: (loadVideos: 
             setIsDragOver(false);
             
             const files = Array.from(e.dataTransfer.files);
-            console.log('Dropped files:', files);
             const videoFile = files.find(file => file.type.startsWith('video/'));
-            console.log('Found video file:', videoFile);
             
             if (videoFile) {
-              console.log('Calling handleVideoSelect with:', videoFile.name);
               handleVideoSelect(videoFile);
-              console.log('handleVideoSelect called');
             } else {
-              console.log('No video file found in dropped files');
               setMessage('Please drop a valid video file.');
             }
           }}
