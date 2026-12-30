@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import logger from '../utils/logger';
 
 // Type definitions
 interface BeforeInstallPromptEvent extends Event {
@@ -51,7 +52,7 @@ const InstallPrompt = () => {
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then((choice: { outcome: 'accepted' | 'dismissed' }) => {
         if (choice.outcome === 'accepted') {
-          console.log('User accepted the install prompt');
+          logger.info('User accepted the install prompt');
           setTimeout(() => {
             setShowToast(true);
             setTimeout(() => {
@@ -59,7 +60,7 @@ const InstallPrompt = () => {
             }, 4000);
           }, 6000);
         } else {
-          console.log('User dismissed the install prompt');
+          logger.info('User dismissed the install prompt');
         }
 
         setDeferredPrompt(null);
