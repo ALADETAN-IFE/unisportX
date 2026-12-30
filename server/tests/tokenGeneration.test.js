@@ -28,3 +28,26 @@ test('generateToken signs JWT with user id and 7d expiry', () => {
     else process.env.JWT_SECRET = prevSecret;
   }
 });
+
+test('generateToken sets httpOnly cookie with production/dev sameSite', () => {
+  const { generateToken } = loadWithMocks('server/utils/tokenGeneration.js', {
+    dotenv: { config: () => {} },
+    jsonwebtoken: { sign: () => 'jwt-value' },
+  });
+
+  const prevEnv = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  try {
+    const res = createMockRes();
+    generateToken({ id: 'user-99' }, res);
+    assert.equal(res.cookies.length, 1);
+    assert.equal(res.cookies[0].name, 'token');
+    assert.equal(res.cookies[0].value, 'jwt-value');
+    assert.equal(res.cookies[0].options.httpOnly, true);
+    assert.equal(res.cookies[0].options.secure, true);
+    assert.equal(res.cookies[0].options.sameSite, 'None');
+    assert.equal(res.cookies[0].options.path, '/');
+  } finally {
+    process.env.NODE_ENV = prevEnv;
+  }
+});
