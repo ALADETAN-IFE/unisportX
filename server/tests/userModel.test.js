@@ -37,3 +37,24 @@ test('User schema hides sensitive fields with select: false', () => {
   assert.deepEqual(schema.definition.role.enum, ['user', 'admin']);
   assert.equal(schema.definition.isActive.default, true);
 });
+
+test('User schema requires password only when googleId is absent and hashes on save', async () => {
+  const { schema } = loadUserSchema();
+  const requiredFn = schema.definition.password.required;
+
+  assert.equal(requiredFn.call({ googleId: undefined }), true);
+  assert.equal(requiredFn.call({ googleId: 'google-123' }), false);
+
+  const preSave = schema.hooks.find((h) => h.event === 'save').fn;
+  const doc = {
+    password: 'Password123!',
+    isModified: (field) => field === 'password',
+  };
+  let nextCalled = false;
+  await preSave.call(doc, () => {
+    nextCalled = true;
+  });
+
+  assert.equal(nextCalled, true);
+  assert.equal(doc.password, 'hashed:Password123!');
+});
