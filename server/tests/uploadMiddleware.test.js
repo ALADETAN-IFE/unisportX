@@ -1,0 +1,21 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { loadWithMocks } = require('./helpers/mockModule');
+
+test('upload middleware configures 5MB fileSize limit and exports handlers', () => {
+  let capturedConfig = null;
+  const multerMock = (cfg) => {
+    capturedConfig = cfg;
+    return {
+      single: (field) => ({ kind: 'single', field }),
+      array: (field, max) => ({ kind: 'array', field, max }),
+    };
+  };
+  multerMock.memoryStorage = () => ({ kind: 'memory' });
+
+  const mod = loadWithMocks('server/middleware/upload.js', { multer: multerMock });
+
+  assert.equal(capturedConfig.limits.fileSize, 5 * 1024 * 1024);
+  assert.deepEqual(mod.uploadSingle, { kind: 'single', field: 'image' });
+  assert.deepEqual(mod.uploadMultiple, { kind: 'array', field: 'images', max: 10 });
+});
