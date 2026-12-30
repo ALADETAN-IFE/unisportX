@@ -8,6 +8,7 @@ import { toast } from 'react-toastify';
 import SEO from '../components/SEO';
 import GoogleAuthBtn from '../components/GoogleAuthBtn';
 import { IoEyeOffOutline, IoEyeOutline } from 'react-icons/io5';
+import logger from '../utils/logger';
 
 const SignupPage = () => {
   const [username, setUsername] = useState('');
@@ -42,7 +43,7 @@ const SignupPage = () => {
         }, 2000);
       }
     } catch (err) {
-      console.log(err)
+      logger.error('Signup failed:', err)
       if (axios.isAxiosError(err)) {
         setError(err.response?.data?.message || 'Signup failed');
       } else if (err instanceof Error) {
