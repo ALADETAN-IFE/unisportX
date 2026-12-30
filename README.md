@@ -80,9 +80,12 @@ npm run dev   # development with nodemon
 
 ### Environment Variables
 
-#### Frontend (.env)
+#### Frontend (`client/.env`)
+See `client/.env.example` for the full template.
 ```env
-VITE_SERVER_URL=http://localhost:5000
+VITE_SERVER_URL=http://localhost:5000/api
+VITE_SERVER_URL2=http://localhost:5000
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 ```
 
 #### Backend (.env)
