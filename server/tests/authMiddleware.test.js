@@ -38,3 +38,25 @@ test('auth middleware returns 401 when jwt.verify throws', async () => {
   assert.equal(res.statusCode, 401);
   assert.deepEqual(res.body, { msg: 'Token is not valid' });
 });
+
+test('auth middleware returns 401 when user is inactive or missing', async () => {
+  const auth = loadWithMocks('server/middleware/auth.js', {
+    jsonwebtoken: { verify: () => ({ user: { id: 'u2' } }) },
+    '../models/User': {
+      findById: () => ({
+        select: async () => ({ _id: 'u2', isActive: false, role: 'user' }),
+      }),
+    },
+  });
+
+  const req = { cookies: { token: 'valid.jwt.token' } };
+  const res = createMockRes();
+  let calledNext = false;
+  await auth(req, res, () => {
+    calledNext = true;
+  });
+
+  assert.equal(calledNext, false);
+  assert.equal(res.statusCode, 401);
+  assert.deepEqual(res.body, { msg: 'Account is inactive or no longer exists' });
+});
