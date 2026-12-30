@@ -14,6 +14,7 @@ const { createRateLimiter } = require('./middleware/rateLimit');
 const morgan = require('morgan');
 const { createServer } = require('http');
 const { Server } = require('socket.io');
+const logger = require('./utils/logger');
 
 const fs = require('fs');
 const path = require('path');
@@ -137,7 +138,7 @@ app.set('io', io);
 
 // Socket.IO connection handling
 io.on('connection', (socket) => {
-  console.log('User connected:', socket.id);
+  logger.debug('User connected:', socket.id);
 
   // Join a post room for real-time comments
   socket.on('join-post', (postId) => {
