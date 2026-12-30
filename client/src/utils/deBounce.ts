@@ -1,6 +1,5 @@
 export default function debounce<T extends (...args: unknown[]) => unknown>(func: T) {
     let timer: ReturnType<typeof setTimeout> | undefined;
-    console.log("hello")
     return function (this: unknown, ...args: Parameters<T>) {
       clearTimeout(timer);
       timer = setTimeout(() => func.apply(this, args), 30);
