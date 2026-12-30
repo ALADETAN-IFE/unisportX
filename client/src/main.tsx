@@ -7,6 +7,7 @@ import { PersistGate } from 'redux-persist/integration/react'
 import { store, persistor } from './global/Redux-Store/Store'
 import LoadingScreen from './components/LoadingScreen'
 import { SocketProvider } from './context/SocketContext'
+import logger from './utils/logger'
 
 // Register the PWA service worker
 // @ts-expect-error virtual:pwa-register is a Vite plugin that generates this module at build time
@@ -15,7 +16,7 @@ import { registerSW } from 'virtual:pwa-register';
 registerSW({
   onNeedRefresh() {},
   onOfflineReady() {
-    console.log('App is ready to work offline!');
+    logger.info('App is ready to work offline!');
   },
 });
 
