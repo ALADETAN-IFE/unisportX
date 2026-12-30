@@ -63,7 +63,6 @@ const UniSelect: React.FC = () => {
 
     const fetchUniversities = async () => {
       setLoading(true);
-      console.log("selectedCountryName", selectedCountryName)
       try {
         const res = await fetch(`
             http://universities.hipolabs.com/search?country=${selectedCountryName}`
