@@ -159,15 +159,15 @@ io.on('connection', (socket) => {
 });
 
 // Log Socket.IO server status
-console.log('Socket.IO server initialized on path: /socket.io/');
+logger.info('Socket.IO server initialized on path: /socket.io/');
 
 const port = process.env.PORT || 5000;
 
 // Start server only after DB connection
 connectDB().then(() => {
-  server.listen(port, () => console.log(`Server started on port ${port}`));
+  server.listen(port, () => logger.info(`Server started on port ${port}`));
 }).catch(() => {
-  console.error('Failed to connect to MongoDB. Server not started.');
+  logger.error('Failed to connect to MongoDB. Server not started.');
   process.exit(1);
 });
 
