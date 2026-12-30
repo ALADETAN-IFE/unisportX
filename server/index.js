@@ -143,7 +143,7 @@ io.on('connection', (socket) => {
   // Join a post room for real-time comments
   socket.on('join-post', (postId) => {
     socket.join(`post-${postId}`);
-    console.log(`User ${socket.id} joined post room: post-${postId}`);
+    logger.debug(`User ${socket.id} joined post room: post-${postId}`);
   });
 
   // Leave a post room
