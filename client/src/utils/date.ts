@@ -27,7 +27,6 @@ export const formatRelativeTime = (dateString: string) => {
     ) {
       yearDiff--;
     }
-    console.log(diffInHours)
     return `${yearDiff}y ago`;
     // return date.toLocaleDateString();
   };
