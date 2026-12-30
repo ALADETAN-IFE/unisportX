@@ -61,3 +61,15 @@ test('createRateLimiter resets counter after windowMs elapses', () => {
     Date.now = origNow;
   }
 });
+
+test('createRateLimiter isolates counters across different client IPs', () => {
+  const limiter = createRateLimiter({ windowMs: 60_000, max: 1 });
+  let secondIpAllowed = false;
+
+  limiter({ ip: '10.0.0.4' }, createMockRes(), () => {});
+  limiter({ ip: '10.0.0.5' }, createMockRes(), () => {
+    secondIpAllowed = true;
+  });
+
+  assert.equal(secondIpAllowed, true);
+});
