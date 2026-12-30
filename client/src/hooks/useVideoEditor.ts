@@ -48,13 +48,11 @@ const useVideoEditor = (): VideoEditorState & VideoEditorActions => {
   }, [previewUrl]);
 
   const handleVideoSelect = useCallback((file: File) => {
-    console.log('handleVideoSelect called with file:', file.name, file.type);
     try {
       setError(null);
       
       // Validate file type
       if (!file.type.startsWith('video/')) {
-        console.log('Invalid file type:', file.type);
         setError('Please select a valid video file');
         return;
       }
