@@ -22,7 +22,7 @@ module.exports = async function (req, res, next) {
     req.user = decoded.user;
     next();
   } catch (err) {
-    console.log('Token verification failed:', err.message);
+    logger.warn('Token verification failed:', err.message);
     res.status(401).json({ msg: 'Token is not valid' });
   }
 }; 
