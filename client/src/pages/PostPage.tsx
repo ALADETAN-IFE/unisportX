@@ -12,6 +12,7 @@ import type { RootState } from '../global/Redux-Store/Store';
 import Comment from '../components/Comment';
 import { formatRelativeTime } from '../utils/date';
 import { useSocket } from '../hooks/useSocket';
+import logger from '../utils/logger';
 
 const PostPage = () => {
   const { postId } = useParams();
@@ -78,7 +79,7 @@ const PostPage = () => {
 
         // Listen for new comments
         socket.on('comment-added', (newComment) => {
-            console.log('Received comment-added event:', newComment);
+            logger.debug('Received comment-added event:', newComment);
             setPost(prevPost => {
                 if (!prevPost) return prevPost;
                 return {
@@ -92,7 +93,7 @@ const PostPage = () => {
 
         // Listen for comment deletions
         socket.on('comment-removed', (commentId) => {
-            console.log('Received comment-removed event:', commentId);
+            logger.debug('Received comment-removed event:', commentId);
             setPost(prevPost => {
                 if (!prevPost) return prevPost;
                 return {
