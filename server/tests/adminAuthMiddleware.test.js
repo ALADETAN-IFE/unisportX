@@ -33,3 +33,17 @@ test('adminAuth returns 403 when user role is not admin', async () => {
   assert.equal(res.statusCode, 403);
   assert.deepEqual(res.body, { msg: 'Admin privileges required' });
 });
+
+test('adminAuth returns 401 when admin account is deactivated', async () => {
+  const adminAuth = loadWithMocks('server/middleware/adminAuth.js', {
+    jsonwebtoken: { verify: () => ({ user: { id: 'a2' } }) },
+    '../models/User': { findById: async () => ({ _id: 'a2', isActive: false, role: 'admin' }) },
+  });
+
+  const req = { cookies: { token: 'valid' } };
+  const res = createMockRes();
+  await adminAuth(req, res, () => {});
+
+  assert.equal(res.statusCode, 401);
+  assert.deepEqual(res.body, { msg: 'User not found or deactivated' });
+});
