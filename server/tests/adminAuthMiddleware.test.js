@@ -47,3 +47,20 @@ test('adminAuth returns 401 when admin account is deactivated', async () => {
   assert.equal(res.statusCode, 401);
   assert.deepEqual(res.body, { msg: 'User not found or deactivated' });
 });
+
+test('adminAuth calls next() for active admin user', async () => {
+  const adminAuth = loadWithMocks('server/middleware/adminAuth.js', {
+    jsonwebtoken: { verify: () => ({ user: { id: 'a3' } }) },
+    '../models/User': { findById: async () => ({ _id: 'a3', isActive: true, role: 'admin' }) },
+  });
+
+  const req = { cookies: { token: 'valid' } };
+  const res = createMockRes();
+  let calledNext = false;
+  await adminAuth(req, res, () => {
+    calledNext = true;
+  });
+
+  assert.equal(calledNext, true);
+  assert.deepEqual(req.user, { id: 'a3' });
+});
