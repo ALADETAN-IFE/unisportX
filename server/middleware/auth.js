@@ -1,3 +1,7 @@
+/**
+ * @module middleware/auth
+ * @description Express middleware that verifies JWT session cookies and ensures the user account is active.
+ */
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const logger = require('../utils/logger');
