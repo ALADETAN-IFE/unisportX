@@ -32,3 +32,19 @@ test('universitiesProxy trims country and passes it as axios params', async () =
   assert.deepEqual(captured.opts, { params: { country: 'Nigeria' } });
   assert.deepEqual(res.body, [{ name: 'University of Lagos' }]);
 });
+
+test('universitiesProxy returns 500 when upstream request fails', async () => {
+  const { universitiesProxy } = loadWithMocks('server/controllers/hipolabsUniversitiesProxy.js', {
+    axios: {
+      get: async () => {
+        throw new Error('upstream down');
+      },
+    },
+  });
+
+  const res = createMockRes();
+  await universitiesProxy({ query: { country: 'Nigeria' } }, res);
+
+  assert.equal(res.statusCode, 500);
+  assert.deepEqual(res.body, { error: 'Failed to fetch universities' });
+});
