@@ -1,3 +1,7 @@
+/**
+ * @module components/VideoCard
+ * @description Responsive YouTube highlight card displaying school, faculty, tags, and embed player.
+ */
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import type { Video } from '../interface';
