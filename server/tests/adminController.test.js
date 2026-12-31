@@ -35,3 +35,16 @@ test('deleteUser prevents admins from deleting their own account', async () => {
   assert.equal(res.statusCode, 400);
   assert.deepEqual(res.body, { message: 'Admins cannot delete their own account' });
 });
+
+test('deleteUser returns 404 when target user is not found', async () => {
+  const ctrl = loadWithMocks('server/controllers/adminController.js', {
+    '../models/User': { findByIdAndDelete: async () => null },
+    '../models/Video': {},
+  });
+
+  const res = createMockRes();
+  await ctrl.deleteUser({ params: { id: 'user-2' }, user: { id: 'admin-1' } }, res);
+
+  assert.equal(res.statusCode, 404);
+  assert.deepEqual(res.body, { message: 'User not found' });
+});
