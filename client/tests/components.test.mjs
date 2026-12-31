@@ -87,3 +87,11 @@ test('UniSelect uses WikidataCountryBinding and avoids explicit any types', () =
   assert.match(src, /interface WikidataCountryBinding/);
   assert.doesNotMatch(src, /:\s*any\b/);
 });
+
+test('AdminViewUsers renders active status badge and toggle/delete actions', () => {
+  const src = readSrc('components', 'Admin', 'AdminViewUsers.tsx');
+  assert.match(src, /toggleUserStatus/);
+  assert.match(src, /deleteUser/);
+  assert.match(src, /'Active'/);
+  assert.match(src, /'Inactive'/);
+});
