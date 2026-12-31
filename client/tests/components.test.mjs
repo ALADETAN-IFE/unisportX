@@ -27,3 +27,10 @@ test('PostCard supports reactions, comments navigation, edit, and delete', () =>
   assert.match(src, /EditPost/);
   assert.match(src, /DeletePostConfirm/);
 });
+
+test('VideoCard renders YouTube embed and displays video metadata', () => {
+  const src = readSrc('components', 'VideoCard.tsx');
+  assert.match(src, /youtube\.com\/embed\//);
+  assert.match(src, /<iframe/);
+  assert.match(src, /video\.title/);
+});
