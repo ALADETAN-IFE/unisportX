@@ -1,0 +1,28 @@
+paths:
+  /notifications:
+    get:
+      tags: [Notifications]
+      summary: List recent notifications and unread count
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Notifications list and unreadCount
+  /notifications/read-all:
+    patch:
+      tags: [Notifications]
+      summary: Mark all notifications as read
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: All notifications marked read
+  /notifications/{id}/read:
+    patch:
+      tags: [Notifications]
+      summary: Mark a single notification as read
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Notification marked read
