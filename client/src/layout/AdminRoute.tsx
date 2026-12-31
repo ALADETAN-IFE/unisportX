@@ -1,3 +1,7 @@
+/**
+ * @module layout/AdminRoute
+ * @description Route guard restricting child routes to authenticated users with admin role.
+ */
 import { Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../global/Redux-Store/Store';
