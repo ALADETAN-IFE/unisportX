@@ -1,3 +1,7 @@
+/**
+ * @module pages/FeedPage
+ * @description Main social feed page combining posts and videos with category filtering and pagination.
+ */
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import axios from 'axios';
