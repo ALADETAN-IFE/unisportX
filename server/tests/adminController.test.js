@@ -48,3 +48,25 @@ test('deleteUser returns 404 when target user is not found', async () => {
   assert.equal(res.statusCode, 404);
   assert.deepEqual(res.body, { message: 'User not found' });
 });
+
+test('toggleUserStatus blocks self-toggle and non-boolean isActive', async () => {
+  const ctrl = loadWithMocks('server/controllers/adminController.js', {
+    '../models/User': { findByIdAndUpdate: async () => null },
+    '../models/Video': {},
+  });
+
+  const selfRes = createMockRes();
+  await ctrl.toggleUserStatus(
+    { params: { id: 'admin-1' }, body: { isActive: false }, user: { id: 'admin-1' } },
+    selfRes
+  );
+  assert.equal(selfRes.statusCode, 400);
+
+  const typeRes = createMockRes();
+  await ctrl.toggleUserStatus(
+    { params: { id: 'user-2' }, body: { isActive: 'false' }, user: { id: 'admin-1' } },
+    typeRes
+  );
+  assert.equal(typeRes.statusCode, 400);
+  assert.deepEqual(typeRes.body, { message: 'isActive boolean is required' });
+});
