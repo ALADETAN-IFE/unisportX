@@ -388,6 +388,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, onPostUpdated }) => {
 
                       className="w-8 h-8 flex items-center justify-center text-lg hover:scale-110 transition-transform"
                       title={reaction.label}
+                      aria-label={`React with ${reaction.label}`}
                     >
                       {reaction.emoji}
                     </button>
