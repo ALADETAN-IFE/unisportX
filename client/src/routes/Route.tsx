@@ -1,3 +1,7 @@
+/**
+ * @module routes/Route
+ * @description React Router v7 browser router configuration for public, protected, and admin views.
+ */
 import { createBrowserRouter } from "react-router-dom";
 import Home from "../pages/Home";
 import ErrorPage from "../pages/ErrorPage";
