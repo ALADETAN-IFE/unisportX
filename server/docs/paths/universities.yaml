@@ -1,0 +1,16 @@
+paths:
+  /universities:
+    get:
+      tags: [Utilities]
+      summary: Proxy university lookup by country via HipoLabs API
+      parameters:
+        - in: query
+          name: country
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of universities
+        '400':
+          description: Invalid country parameter
