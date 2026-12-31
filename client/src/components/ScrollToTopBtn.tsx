@@ -31,6 +31,7 @@ const ScrollToTopBtn = () => {
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
                     title="Scroll to top"
+                    aria-label="Scroll to top"
                 >
                     <BiUpArrow className="w-6 h-5 group-hover:animate-bounce" />
                 </motion.button>
