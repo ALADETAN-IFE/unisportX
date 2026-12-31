@@ -26,3 +26,10 @@ test('AdminPage guards nullable uploadedBy email in video filter and supports ta
   assert.match(src, /activeTab === 'videos'/);
   assert.match(src, /\/admin\/users\/all-user/);
 });
+
+test('LoginPage handles unverified user resend flow and expired session param', () => {
+  const src = readPage('LoginPage.tsx');
+  assert.match(src, /needsVerification/);
+  assert.match(src, /ResendVerification/);
+  assert.match(src, /params\.get\('expired'\)/);
+});
