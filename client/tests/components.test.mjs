@@ -53,3 +53,10 @@ test('DeletePostConfirm exposes confirm and close handlers', () => {
   assert.match(src, /onConfirm/);
   assert.match(src, /onClose/);
 });
+
+test('LogoutConfirm exposes confirm, close, and isLoggingOut props', () => {
+  const src = readSrc('components', 'LogoutConfirm.tsx');
+  assert.match(src, /onConfirm/);
+  assert.match(src, /onClose/);
+  assert.match(src, /isLoggingOut/);
+});
