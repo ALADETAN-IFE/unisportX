@@ -47,3 +47,9 @@ test('EditPost submits PUT request via customAxios and notifies parent', () => {
   assert.match(src, /customAxios\.put/);
   assert.match(src, /onPostUpdated/);
 });
+
+test('DeletePostConfirm exposes confirm and close handlers', () => {
+  const src = readSrc('components', 'DeletePostConfirm.tsx');
+  assert.match(src, /onConfirm/);
+  assert.match(src, /onClose/);
+});
