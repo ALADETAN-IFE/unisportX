@@ -12,7 +12,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Logo/Brand */}
         <div className="flex flex-col items-center gap-2 mb-4 md:mb-0 md:items-start">
-          <img src="/logo.png" className='max-w-full h-20 md:h-12'/>
+          <img src="/logo.png" alt="UniSportX logo" className='max-w-full h-20 md:h-12'/>
           <span className="text-2xl font-bold text-blue-400">UniSportX</span>
         </div>
         {/* Navigation Links */}
