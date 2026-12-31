@@ -74,3 +74,10 @@ test('UploadForm uses direct resumable YouTube init and complete endpoints', () 
   assert.match(src, /axios\.put\(uploadUrl/);
   assert.match(src, /\/videos\/complete-upload/);
 });
+
+test('VideoGrid fetches /videos/get-videos and renders filtered video embeds', () => {
+  const src = readSrc('components', 'VideoGrid.tsx');
+  assert.match(src, /\/videos\/get-videos/);
+  assert.match(src, /getYouTubeEmbedUrl/);
+  assert.match(src, /filteredVideos/);
+});
