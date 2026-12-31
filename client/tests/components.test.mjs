@@ -20,3 +20,10 @@ test('Footer renders navigation links and dynamic copyright year', () => {
   assert.match(src, /to="\/app"/);
   assert.match(src, /new Date\(\)\.getFullYear\(\)/);
 });
+
+test('PostCard supports reactions, comments navigation, edit, and delete', () => {
+  const src = readSrc('components', 'PostCard.tsx');
+  assert.match(src, /onPostUpdated/);
+  assert.match(src, /EditPost/);
+  assert.match(src, /DeletePostConfirm/);
+});
