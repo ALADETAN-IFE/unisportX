@@ -35,3 +35,29 @@ test('signup rejects missing fields, invalid email format, and short password', 
   assert.equal(shortPwRes.statusCode, 400);
   assert.match(shortPwRes.body.message, /at least 6/i);
 });
+
+test('login rejects non-string credentials and deactivated accounts', async () => {
+  const ctrl = loadAuthCtrl({
+    bcryptjs: { compare: async () => true },
+    '../models/User': {
+      findOne: () => ({
+        select: async () => ({
+          _id: 'u1',
+          email: 'a@uni.edu',
+          password: 'hash',
+          isVerified: true,
+          isActive: false,
+        }),
+      }),
+    },
+  });
+
+  const nosqlRes = createMockRes();
+  await ctrl.login({ body: { email: { $ne: '' }, password: 'secret' } }, nosqlRes);
+  assert.equal(nosqlRes.statusCode, 400);
+
+  const inactiveRes = createMockRes();
+  await ctrl.login({ body: { email: 'a@uni.edu', password: 'secret' } }, inactiveRes);
+  assert.equal(inactiveRes.statusCode, 403);
+  assert.match(inactiveRes.body.message, /deactivated/i);
+});
