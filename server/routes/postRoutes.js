@@ -1,3 +1,7 @@
+/**
+ * @module routes/postRoutes
+ * @description Express router for social feed posts, reactions, and comments.
+ */
 const express = require('express');
 const router = express.Router();
 const { 
