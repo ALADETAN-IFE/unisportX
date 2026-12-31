@@ -1,3 +1,7 @@
+/**
+ * @module context/SocketContext
+ * @description React context managing the Socket.IO client connection and post room subscriptions.
+ */
 import React, { createContext, useEffect, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 import logger from '../utils/logger';
