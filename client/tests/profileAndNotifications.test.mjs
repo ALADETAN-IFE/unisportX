@@ -13,3 +13,12 @@ test('profileApi, ProfilePage, and Route wire /app/profile/:id', () => {
   assert.match(readSrc('pages', 'ProfilePage.tsx'), /Save Profile/);
   assert.match(readSrc('routes', 'Route.tsx'), /path:\s*"profile\/:id"/);
 });
+
+test('notificationApi, NotificationBell, Header, and SocketContext wire notifications', () => {
+  const apiSrc = readSrc('api', 'notificationApi.ts');
+  assert.match(apiSrc, /\/notifications/);
+  assert.match(apiSrc, /\/notifications\/read-all/);
+  assert.match(readSrc('components', 'NotificationBell.tsx'), /Mark all read/);
+  assert.match(readSrc('components', 'Header.tsx'), /<NotificationBell \/>/);
+  assert.match(readSrc('context', 'SocketContext.tsx'), /joinUserRoom/);
+});
