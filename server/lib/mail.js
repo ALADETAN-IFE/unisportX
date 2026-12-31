@@ -1,3 +1,7 @@
+/**
+ * @module lib/mail
+ * @description High-level transactional email helpers for welcome, verification, and password reset flows.
+ */
 const { sendEmail } = require('../config/brevo');
 require('dotenv').config();
 const { generateWelcomeEmailHTML, generateWelcomeEmailText } = require('../utils/emailTemplates/welcomeEmail');

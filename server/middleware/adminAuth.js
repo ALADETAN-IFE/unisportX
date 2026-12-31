@@ -1,3 +1,7 @@
+/**
+ * @module middleware/adminAuth
+ * @description Express middleware that verifies JWT session cookies, active status, and admin role.
+ */
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 

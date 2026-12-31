@@ -1,3 +1,7 @@
+/**
+ * @module models/User
+ * @description Mongoose User schema with bcrypt password hashing and hidden sensitive fields.
+ */
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 

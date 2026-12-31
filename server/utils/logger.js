@@ -1,3 +1,7 @@
+/**
+ * @module utils/logger
+ * @description Environment-aware structured console logger gated by NODE_ENV and LOG_LEVEL.
+ */
 const LEVELS = { error: 0, warn: 1, info: 2, debug: 3 };
 
 function getActiveLevel() {

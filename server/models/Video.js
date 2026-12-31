@@ -1,3 +1,7 @@
+/**
+ * @module models/Video
+ * @description Mongoose Video schema for university sports highlights linked to YouTube.
+ */
 const mongoose = require('mongoose');
 
 const videoSchema = new mongoose.Schema({

@@ -1,3 +1,7 @@
+/**
+ * @module middleware/upload
+ * @description Multer memory-storage image upload middleware with 5MB size limit and MIME filtering.
+ */
 const multer = require('multer');
 const path = require('path');
 

@@ -1,3 +1,7 @@
+/**
+ * @module controllers/authController
+ * @description Authentication, Google OAuth, email verification, and password reset handlers.
+ */
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');

@@ -1,3 +1,7 @@
+/**
+ * @module controllers/postController
+ * @description Social feed CRUD, Cloudinary image upload, reactions, and real-time comment handlers.
+ */
 const mongoose = require('mongoose');
 const Post = require('../models/Post');
 const Video = require('../models/Video');
