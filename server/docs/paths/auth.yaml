@@ -1,0 +1,37 @@
+paths:
+  /auth/signup:
+    post:
+      tags: [Auth]
+      summary: Register a new user account
+      responses:
+        '201':
+          description: User registered and verification email queued
+        '400':
+          description: Validation error or email already exists
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate user and issue httpOnly JWT cookie
+      responses:
+        '200':
+          description: Authenticated successfully
+        '401':
+          description: Email not verified
+        '403':
+          description: Account deactivated
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Clear JWT session cookie
+      responses:
+        '200':
+          description: Logged out successfully
+  /auth/check:
+    get:
+      tags: [Auth]
+      summary: Verify active JWT session cookie
+      responses:
+        '200':
+          description: Session valid
+        '401':
+          description: Missing, invalid, or inactive session
