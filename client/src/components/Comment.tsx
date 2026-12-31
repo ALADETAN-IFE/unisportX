@@ -46,6 +46,8 @@ const Comment = ({ comment, user, isDeleting, handleDeleteComment, formatDate }:
         </div>
         {user?._id === comment.user._id && handleDeleteComment && (
           <button
+            type="button"
+            aria-label={`Delete comment by ${comment.user.username}`}
             onClick={() => handleDeleteComment(comment._id)}
             disabled={isDeleting}
             className="text-xs text-red-500 hover:text-red-700 mt-1"
