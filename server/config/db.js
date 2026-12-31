@@ -1,3 +1,7 @@
+/**
+ * @module config/db
+ * @description Establishes the Mongoose connection to MongoDB using MONGODB_URI.
+ */
 const mongoose = require('mongoose');
 require("dotenv").config();
 const logger = require('../utils/logger');
