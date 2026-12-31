@@ -21,6 +21,7 @@ import TermsAndConditions from "../pages/TermsAndConditions";
 import AuthCallback from "../pages/AuthCallback";
 import PostPage from "../pages/PostPage";
 import SavedPage from "../pages/SavedPage";
+import ProfilePage from "../pages/ProfilePage";
 // import UniSelect from "../components/UniSelect";
 
 
@@ -91,6 +92,10 @@ const Routes = createBrowserRouter([
           {
             path: "saved",
             element: <SavedPage />,
+          },
+          {
+            path: "profile/:id",
+            element: <ProfilePage />,
           },
           {
             path: "manage",
