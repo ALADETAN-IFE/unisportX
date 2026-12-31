@@ -1,3 +1,7 @@
+/**
+ * @module utils/tokenGeneration
+ * @description Signs 7-day JWT session tokens and writes secure httpOnly session cookies.
+ */
 require('dotenv').config();
 const jwt = require('jsonwebtoken');
 
