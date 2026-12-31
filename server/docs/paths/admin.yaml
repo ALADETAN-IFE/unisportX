@@ -1,0 +1,39 @@
+paths:
+  /admin/users/all-user:
+    get:
+      tags: [Admin]
+      summary: List all users excluding sensitive fields
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Array of users
+        '403':
+          description: Admin privileges required
+  /admin/users/delete-user/{id}:
+    delete:
+      tags: [Admin]
+      summary: Delete a user account (self-deletion blocked)
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: User deleted
+  /admin/users/toggle-status/{id}:
+    patch:
+      tags: [Admin]
+      summary: Activate or deactivate a user account
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Status updated
+  /admin/videos/delete-video/{id}:
+    delete:
+      tags: [Admin]
+      summary: Delete a video record by ID
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Video deleted

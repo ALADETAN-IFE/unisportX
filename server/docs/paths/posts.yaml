@@ -1,0 +1,46 @@
+paths:
+  /posts:
+    get:
+      tags: [Posts]
+      summary: Get paginated merged feed of public posts and videos
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: category
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated feed items
+    post:
+      tags: [Posts]
+      summary: Create a new post with optional image upload
+      security:
+        - cookieAuth: []
+      responses:
+        '201':
+          description: Post created
+  /posts/{id}:
+    put:
+      tags: [Posts]
+      summary: Update an existing post owned by the caller
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Post updated
+    delete:
+      tags: [Posts]
+      summary: Delete a post and its Cloudinary images
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Post deleted

@@ -1,0 +1,62 @@
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: token
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        error:
+          type: string
+    UserSummary:
+      type: object
+      properties:
+        _id:
+          type: string
+        username:
+          type: string
+        email:
+          type: string
+        profilePicture:
+          type: string
+        bio:
+          type: string
+        faculty:
+          type: string
+    Post:
+      type: object
+      properties:
+        _id:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+          enum: [sports, general, achievement, training, competition]
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+    Video:
+      type: object
+      properties:
+        _id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        country:
+          type: string
+        youtubeLink:
+          type: string
+        uploadTime:
+          type: string
+          format: date-time

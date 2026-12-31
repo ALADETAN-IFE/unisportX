@@ -5,3 +5,5 @@ export * from './video';
 export * from './api';
 export * from './university';
 export * from './socket';
+export * from './bookmark';
+export * from './notification';

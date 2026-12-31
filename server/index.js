@@ -10,6 +10,8 @@ const postRoutes = require('./routes/postRoutes');
 const sitemap = require('./routes/sitemap')
 const hipolabsUniRoutes = require('./routes/hipolabsUniRoutes');
 const bookmarkRoutes = require('./routes/bookmarkRoutes');
+const userRoutes = require('./routes/userRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
 const helmet = require('helmet');
 const { createRateLimiter } = require('./middleware/rateLimit');
 const morgan = require('morgan');
@@ -73,6 +75,8 @@ app.use('/api/videos', videoRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/universities', hipolabsUniRoutes);
 app.use('/api/bookmarks', bookmarkRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/notifications', notificationRoutes);
 app.use('/', sitemap);
 
 
@@ -146,6 +150,13 @@ io.on('connection', (socket) => {
   socket.on('join-post', (postId) => {
     socket.join(`post-${postId}`);
     logger.debug(`User ${socket.id} joined post room: post-${postId}`);
+  });
+
+  // Join a user notification room
+  socket.on('join-user', (userId) => {
+    if (typeof userId === 'string' && userId.trim()) {
+      socket.join(`user-${userId.trim()}`);
+    }
   });
 
   // Leave a post room
