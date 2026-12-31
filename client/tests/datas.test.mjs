@@ -13,3 +13,12 @@ test('features list contains 5 non-empty feature cards', () => {
     assert.ok(item.description.length > 0);
   }
 });
+
+test('testimonials list contains valid author names, roles, and quotes', () => {
+  assert.equal(datas.testimonials.length, 3);
+  for (const item of datas.testimonials) {
+    assert.ok(item.name.length > 0);
+    assert.ok(item.role.length > 0);
+    assert.ok(item.content.length > 10);
+  }
+});
