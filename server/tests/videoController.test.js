@@ -123,3 +123,20 @@ test('getVideos clamps page/limit and returns pagination metadata', async () => 
   assert.equal(res.body.totalPages, 1);
   assert.equal(res.body.totalVideos, 25);
 });
+
+test('getOneVideo returns 400 for invalid ObjectId and 404 when not found', async () => {
+  const ctrl = loadVideoCtrl({
+    mongoose: { Types: { ObjectId: { isValid: (id) => id === '507f1f77bcf86cd799439011' } } },
+    '../models/Video': {
+      findById: () => ({ lean: async () => null }),
+    },
+  });
+
+  const badRes = createMockRes();
+  await ctrl.getOneVideo({ params: { id: 'not-an-id' } }, badRes);
+  assert.equal(badRes.statusCode, 400);
+
+  const missingRes = createMockRes();
+  await ctrl.getOneVideo({ params: { id: '507f1f77bcf86cd799439011' } }, missingRes);
+  assert.equal(missingRes.statusCode, 404);
+});
