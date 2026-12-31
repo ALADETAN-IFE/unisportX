@@ -209,8 +209,10 @@ const FeedPage = () => {
         {hasMore && feedItems.length > 0 && (
           <div className="text-center mt-8">
             <button
+              type="button"
               onClick={handleLoadMore}
               disabled={loadingMore}
+              aria-busy={loadingMore}
               className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {loadingMore ? (

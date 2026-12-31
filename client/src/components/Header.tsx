@@ -174,6 +174,7 @@ const Header = ({darkMode, setDarkMode}: ModeProps) => {
               onClick={toggleDarkMode}
               className="p-2 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600 transition duration-200"
               aria-label="Toggle dark mode"
+              aria-pressed={darkMode}
             >
               {darkMode ? (
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -210,6 +211,7 @@ const Header = ({darkMode, setDarkMode}: ModeProps) => {
               onClick={toggleMobileMenu}
               className="p-2 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white"
               aria-label="Toggle mobile menu"
+              aria-expanded={mobileMenuOpen}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (

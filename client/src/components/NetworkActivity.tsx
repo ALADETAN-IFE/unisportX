@@ -52,6 +52,8 @@ const NetworkActivity = () => {
           // className={`fixed bottom-6 left-[37%] md:left-[46%] transform -translate-x-1/2 z-50 bg-black`}
         >
           <div
+            role="status"
+            aria-live="polite"
             className={`flex gap-2 items-center rounded-lg shadow max-w-max text-white text-sm font-medium px-3 py-2 ${hasNetworkError ? 'bg-red-600' : isOnline ? 'bg-green-600' : 'bg-red-600'}`}
             // style={{ padding: '4px' }}
           >

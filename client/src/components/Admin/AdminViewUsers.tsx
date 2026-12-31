@@ -86,7 +86,9 @@ const AdminViewUsers = ({ user, deleteUser, formatDate, toggleUserStatus }: Admi
                 }
             </button>
             <button
+              type="button"
               onClick={() => deleteUser(user._id)}
+              aria-label={`Delete user ${user.username || user.email}`}
               className="px-2 py-1 bg-red-500 text-white rounded text-xs hover:bg-red-600"
             >
               Delete

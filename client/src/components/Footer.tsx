@@ -12,7 +12,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Logo/Brand */}
         <div className="flex flex-col items-center gap-2 mb-4 md:mb-0 md:items-start">
-          <img src="/logo.png" className='max-w-full h-20 md:h-12'/>
+          <img src="/logo.png" alt="UniSportX logo" className='max-w-full h-20 md:h-12'/>
           <span className="text-2xl font-bold text-blue-400">UniSportX</span>
         </div>
         {/* Navigation Links */}
@@ -20,7 +20,7 @@ const Footer = () => {
           <Link to="/" className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition">Home</Link>
           <Link to="/app/videos" className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition">Videos</Link>
           <Link to="/app" className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition">Feed</Link>
-          <span onClick={scrollToTop} className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">About</span>
+          <button type="button" onClick={scrollToTop} className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer bg-transparent border-0 p-0">About</button>
         </nav>
         {/* Tagline & Socials */}
         <div className="flex flex-col items-center md:items-end gap-2">
