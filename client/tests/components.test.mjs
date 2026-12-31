@@ -81,3 +81,9 @@ test('VideoGrid fetches /videos/get-videos and renders filtered video embeds', (
   assert.match(src, /getYouTubeEmbedUrl/);
   assert.match(src, /filteredVideos/);
 });
+
+test('UniSelect uses WikidataCountryBinding and avoids explicit any types', () => {
+  const src = readSrc('components', 'UniSelect.tsx');
+  assert.match(src, /interface WikidataCountryBinding/);
+  assert.doesNotMatch(src, /:\s*any\b/);
+});
