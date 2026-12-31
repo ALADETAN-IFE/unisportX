@@ -1,3 +1,7 @@
+/**
+ * @module routes/authRoutes
+ * @description Express router for authentication, verification, and password reset endpoints.
+ */
 const express = require('express');
 const router = express.Router();
 const { signup, login, googleAuth, check, logout, forgotPassword, resetPassword, verifyEmail, resendVerification } = require('../controllers/authController');
