@@ -9,3 +9,10 @@ test('client logger utility exports createLogger and default logger', () => {
   assert.match(src, /export default logger/);
   assert.match(src, /import\.meta/);
 });
+
+test('createLogger(false) suppresses debug/info while keeping warn/error', () => {
+  const src = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'src', 'utils', 'logger.ts'), 'utf8');
+  assert.match(src, /const noop: LogMethod = \(\) => \{\}/);
+  assert.match(src, /warn: \(\.\.\.args: unknown\[\]\) => console\.warn/);
+  assert.match(src, /error: \(\.\.\.args: unknown\[\]\) => console\.error/);
+});
