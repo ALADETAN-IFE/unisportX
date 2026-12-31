@@ -23,3 +23,26 @@ exports.getNotifications = async (req, res) => {
     res.status(500).json({ message: 'Failed to fetch notifications' });
   }
 };
+
+exports.markNotificationRead = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: 'Invalid notification ID' });
+    }
+
+    const updated = await Notification.findOneAndUpdate(
+      { _id: id, recipient: req.user.id },
+      { isRead: true },
+      { new: true }
+    ).lean();
+
+    if (!updated) {
+      return res.status(404).json({ message: 'Notification not found' });
+    }
+    res.status(200).json({ notification: updated });
+  } catch (error) {
+    console.error('Error updating notification:', error);
+    res.status(500).json({ message: 'Failed to update notification' });
+  }
+};
