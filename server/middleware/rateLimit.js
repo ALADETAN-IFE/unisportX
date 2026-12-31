@@ -1,3 +1,7 @@
+/**
+ * @module middleware/rateLimit
+ * @description In-memory sliding-window IP rate limiter factory for Express routes.
+ */
 function createRateLimiter({ windowMs = 15 * 60 * 1000, max = 100, message = 'Too many requests, please try again later.' } = {}) {
   const hits = new Map();
 
