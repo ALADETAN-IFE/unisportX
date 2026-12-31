@@ -41,3 +41,9 @@ test('CreatePost compresses uploaded images and submits multipart post data', ()
   assert.match(src, /FormData/);
   assert.match(src, /\/posts/);
 });
+
+test('EditPost submits PUT request via customAxios and notifies parent', () => {
+  const src = readSrc('components', 'EditPost.tsx');
+  assert.match(src, /customAxios\.put/);
+  assert.match(src, /onPostUpdated/);
+});
