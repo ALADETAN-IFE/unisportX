@@ -1,3 +1,7 @@
+/**
+ * @module utils/GoogleAuth
+ * @description Initiates Google OAuth implicit ID token flow with a cryptographic nonce.
+ */
 export const handleGoogleLogin = async () => {
     try {  
         const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
