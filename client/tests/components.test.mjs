@@ -60,3 +60,10 @@ test('LogoutConfirm exposes confirm, close, and isLoggingOut props', () => {
   assert.match(src, /onClose/);
   assert.match(src, /isLoggingOut/);
 });
+
+test('Comment component formats date and supports handleDeleteComment', () => {
+  const src = readSrc('components', 'Comment.tsx');
+  assert.match(src, /handleDeleteComment/);
+  assert.match(src, /formatDate/);
+  assert.match(src, /comment\.content/);
+});
