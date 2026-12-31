@@ -1,3 +1,7 @@
+/**
+ * @module controllers/videoController
+ * @description Direct resumable YouTube upload initialization/completion and paginated video queries.
+ */
 const fs = require("fs");
 const axios = require("axios");
 const mongoose = require("mongoose");
