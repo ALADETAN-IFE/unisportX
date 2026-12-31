@@ -21,3 +21,9 @@ test('icon-only action buttons provide aria-label attributes', () => {
   assert.match(readComp('components', 'PostCard.tsx'), /aria-label="Delete post"/);
   assert.match(readComp('components', 'InstallPrompt.tsx'), /aria-label="Dismiss iOS install instructions"/);
 });
+
+test('status banners and loading states expose polite live regions', () => {
+  assert.match(readComp('components', 'NetworkActivity.tsx'), /aria-live="polite"/);
+  assert.match(readComp('components', 'LoadingScreen.tsx'), /aria-live="polite"/);
+  assert.match(readComp('components', 'Footer.tsx'), /alt="UniSportX logo"/);
+});
