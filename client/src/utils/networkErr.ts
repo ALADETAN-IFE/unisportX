@@ -1,3 +1,7 @@
+/**
+ * @module utils/networkErr
+ * @description Hook tracking and recovering client network connectivity error state.
+ */
 import { useState, useEffect } from 'react'
 
 export function useNetworkError() {
