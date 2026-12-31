@@ -1,3 +1,7 @@
+/**
+ * @module utils/date
+ * @description Relative timestamp formatter for posts, comments, and video cards.
+ */
 export const formatRelativeTime = (dateString: string) => {
     const date = new Date(dateString);
     const now = new Date();
