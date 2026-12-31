@@ -40,3 +40,10 @@ test('SignupPage handles Axios and non-Axios errors and navigates to /login', ()
   assert.match(src, /err instanceof Error/);
   assert.match(src, /navigate\('\/login'\)/);
 });
+
+test('VerifyEmailPage handles non-Axios errors and cleans up redirect timer', () => {
+  const src = readPage('VerifyEmailPage.tsx');
+  assert.match(src, /axios\.isAxiosError\(error\)/);
+  assert.match(src, /setStatus\('error'\)/);
+  assert.match(src, /clearTimeout/);
+});
