@@ -1,3 +1,7 @@
+/**
+ * @module components/Footer
+ * @description Application footer with brand mark, navigation links, and copyright notice.
+ */
 import { Link } from 'react-router-dom';
 import { scrollToTop } from '../utils/scrollToTop';
 
