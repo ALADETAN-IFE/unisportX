@@ -95,3 +95,9 @@ test('AdminViewUsers renders active status badge and toggle/delete actions', () 
   assert.match(src, /'Active'/);
   assert.match(src, /'Inactive'/);
 });
+
+test('AdminViewVideos builds YouTube embed URL and wires deleteVideo', () => {
+  const src = readSrc('components', 'Admin', 'AdminViewVideos.tsx');
+  assert.match(src, /getYouTubeEmbedUrl/);
+  assert.match(src, /deleteVideo/);
+});
