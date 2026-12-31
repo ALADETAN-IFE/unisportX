@@ -1,3 +1,7 @@
+/**
+ * @module components/PostCard
+ * @description Interactive feed card supporting reactions, comments link, sharing, edit, and delete.
+ */
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';

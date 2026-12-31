@@ -1,3 +1,7 @@
+/**
+ * @module pages/VideosPage
+ * @description Sports video gallery and upload modal page.
+ */
 // import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import UploadForm from '../components/UploadForm';

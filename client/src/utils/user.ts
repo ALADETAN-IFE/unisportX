@@ -1,3 +1,7 @@
+/**
+ * @module utils/user
+ * @description Redux login/logout dispatch helpers and forced session termination.
+ */
 import { setUserData, logIn, logOut } from '../global/Redux-actions/actions';
 import type { UserData } from '../interface';
 import type { AppDispatch } from '../global/Redux-Store/Store';

@@ -1,3 +1,7 @@
+/**
+ * @module components/UploadForm
+ * @description Direct resumable YouTube video upload form with client-side trimming and progress tracking.
+ */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import customAxios from '../api/axiosInstance.ts';

@@ -1,3 +1,7 @@
+/**
+ * @module pages/LoginPage
+ * @description User login page supporting email/username auth, Google OAuth, and verification resend.
+ */
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';

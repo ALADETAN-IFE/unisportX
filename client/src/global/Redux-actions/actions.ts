@@ -1,3 +1,7 @@
+/**
+ * @module global/Redux-actions/actions
+ * @description Redux slice managing authenticated user profile, login flag, and role state.
+ */
 import { createSlice } from "@reduxjs/toolkit";
 import type { UserData, Role } from '../../interface';
 
