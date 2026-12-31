@@ -61,3 +61,16 @@ test('login rejects non-string credentials and deactivated accounts', async () =
   assert.equal(inactiveRes.statusCode, 403);
   assert.match(inactiveRes.body.message, /deactivated/i);
 });
+
+test('logout clears token cookie with httpOnly and path=/', () => {
+  const ctrl = loadAuthCtrl();
+  const res = createMockRes();
+  ctrl.logout({}, res);
+
+  assert.equal(res.cookies.length, 1);
+  assert.equal(res.cookies[0].name, 'token');
+  assert.equal(res.cookies[0].value, '');
+  assert.equal(res.cookies[0].options.httpOnly, true);
+  assert.equal(res.cookies[0].options.path, '/');
+  assert.deepEqual(res.body, { success: true, msg: 'Logged out successfully' });
+});
