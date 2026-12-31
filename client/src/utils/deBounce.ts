@@ -1,3 +1,7 @@
+/**
+ * @module utils/deBounce
+ * @description Lightweight debounce wrapper coalescing rapid consecutive function calls.
+ */
 export default function debounce<T extends (...args: unknown[]) => unknown>(func: T) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     return function (this: unknown, ...args: Parameters<T>) {
