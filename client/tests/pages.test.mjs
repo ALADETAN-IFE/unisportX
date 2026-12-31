@@ -12,3 +12,10 @@ test('FeedPage skips polling when tab is hidden and supports Load More paginatio
   assert.match(src, /clearInterval\(interval\)/);
   assert.match(src, /handleLoadMore/);
 });
+
+test('VideosPage renders SEO metadata, VideoGrid, and UploadForm', () => {
+  const src = readPage('VideosPage.tsx');
+  assert.match(src, /<SEO/);
+  assert.match(src, /VideoGrid/);
+  assert.match(src, /UploadForm/);
+});
