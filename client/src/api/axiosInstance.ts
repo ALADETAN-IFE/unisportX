@@ -1,3 +1,7 @@
+/**
+ * @module api/axiosInstance
+ * @description Preconfigured Axios client with credential cookies and 401 session-expiry redirect.
+ */
 import axios from 'axios';
 import { forceLogout } from '../utils/user';
 
