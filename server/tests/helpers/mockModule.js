@@ -1,16 +1,19 @@
 const Module = require('node:module');
 const path = require('node:path');
 
+const serverRoot = path.resolve(__dirname, '..', '..');
+
 /**
  * Loads a CommonJS module with temporary Module._load overrides so tests
  * run deterministically with or without external node_modules installed.
  */
 function loadWithMocks(targetPath, mocks = {}) {
-  const absTarget = path.resolve(targetPath);
+  const relToServer = targetPath.replace(/^server[\\/]/, '');
+  const absTarget = path.resolve(serverRoot, relToServer);
   const origLoad = Module._load;
 
   for (const key of Object.keys(require.cache)) {
-    if (key === absTarget || key.startsWith(path.resolve('server') + path.sep)) {
+    if (key === absTarget || key.startsWith(serverRoot + path.sep)) {
       delete require.cache[key];
     }
   }
