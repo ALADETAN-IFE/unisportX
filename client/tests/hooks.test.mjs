@@ -11,3 +11,10 @@ test('useSocket throws descriptive error when used outside SocketProvider', () =
   assert.match(src, /useContext\(SocketContext\)/);
   assert.match(src, /must be used within a SocketProvider/);
 });
+
+test('useVideoEditor validates video MIME types and revokes previewUrl on cleanup', () => {
+  const src = readSrc('hooks', 'useVideoEditor.ts');
+  assert.match(src, /!file\.type\.startsWith\('video\/'\)/);
+  assert.match(src, /URL\.createObjectURL\(file\)/);
+  assert.match(src, /URL\.revokeObjectURL\(previewUrl\)/);
+});
