@@ -19,3 +19,17 @@ test('debounce coalesces rapid calls and invokes once with latest args', async (
   await new Promise((r) => setTimeout(r, 80));
   assert.deepEqual(calls, ['third']);
 });
+
+test('debounce preserves this context across invocation', async () => {
+  let seen = null;
+  const obj = {
+    label: 'uniSportX',
+    run: debounce(function () {
+      seen = this.label;
+    }),
+  };
+
+  obj.run();
+  await new Promise((r) => setTimeout(r, 80));
+  assert.equal(seen, 'uniSportX');
+});
