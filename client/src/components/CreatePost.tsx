@@ -1,3 +1,7 @@
+/**
+ * @module components/CreatePost
+ * @description Post composer with client-side image compression, previews, tags, and category selection.
+ */
 import React, { useState, useRef } from 'react';
 import { motion } from 'motion/react';
 import axios from 'axios';
