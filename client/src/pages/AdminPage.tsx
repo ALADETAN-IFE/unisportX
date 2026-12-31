@@ -1,3 +1,7 @@
+/**
+ * @module pages/AdminPage
+ * @description Admin moderation dashboard for managing users and uploaded sports videos.
+ */
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import customAxios from '../api/axiosInstance.ts';
