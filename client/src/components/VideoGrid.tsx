@@ -1,3 +1,7 @@
+/**
+ * @module components/VideoGrid
+ * @description Filterable YouTube highlight grid with faculty filter and clipboard share actions.
+ */
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import customAxios from '../api/axiosInstance.ts';
