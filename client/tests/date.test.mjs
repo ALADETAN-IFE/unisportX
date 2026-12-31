@@ -24,3 +24,15 @@ test('formatRelativeTime returns days ago under 30 days', () => {
   const sixDaysAgo = new Date(Date.now() - 6 * 86_400_000).toISOString();
   assert.equal(dateMod.formatRelativeTime(sixDaysAgo), '6d ago');
 });
+
+test('formatRelativeTime returns months and years ago for older dates', () => {
+  const twoMonthsAgo = new Date();
+  twoMonthsAgo.setMonth(twoMonthsAgo.getMonth() - 2);
+  twoMonthsAgo.setDate(twoMonthsAgo.getDate() - 1);
+  assert.match(dateMod.formatRelativeTime(twoMonthsAgo.toISOString()), /^\d+mo ago$/);
+
+  const twoYearsAgo = new Date();
+  twoYearsAgo.setFullYear(twoYearsAgo.getFullYear() - 2);
+  twoYearsAgo.setDate(twoYearsAgo.getDate() - 1);
+  assert.equal(dateMod.formatRelativeTime(twoYearsAgo.toISOString()), '2y ago');
+});
