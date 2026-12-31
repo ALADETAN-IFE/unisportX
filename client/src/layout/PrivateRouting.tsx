@@ -1,3 +1,7 @@
+/**
+ * @module layout/PrivateRouting
+ * @description Route guard redirecting unauthenticated users to login while preserving target path.
+ */
 import { useSelector } from 'react-redux'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import type { RootState } from '../global/Redux-Store/Store';
