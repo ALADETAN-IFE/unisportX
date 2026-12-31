@@ -152,6 +152,13 @@ io.on('connection', (socket) => {
     logger.debug(`User ${socket.id} joined post room: post-${postId}`);
   });
 
+  // Join a user notification room
+  socket.on('join-user', (userId) => {
+    if (typeof userId === 'string' && userId.trim()) {
+      socket.join(`user-${userId.trim()}`);
+    }
+  });
+
   // Leave a post room
   socket.on('leave-post', (postId) => {
     socket.leave(`post-${postId}`);
