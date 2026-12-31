@@ -134,6 +134,14 @@ const Header = ({darkMode, setDarkMode}: ModeProps) => {
                     Feed
                   </Link>
                 )}
+                {location.pathname !== '/app/saved' && (
+                  <Link
+                    to="/app/saved"
+                    className="px-3 py-2 bg-amber-500 text-white rounded-md hover:bg-amber-600 transition duration-200 text-sm"
+                  >
+                    Saved
+                  </Link>
+                )}
                 {role === "admin" && location.pathname !== '/app/manage' && (
                   <Link 
                     to="/app/manage"
