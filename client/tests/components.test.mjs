@@ -34,3 +34,10 @@ test('VideoCard renders YouTube embed and displays video metadata', () => {
   assert.match(src, /<iframe/);
   assert.match(src, /video\.title/);
 });
+
+test('CreatePost compresses uploaded images and submits multipart post data', () => {
+  const src = readSrc('components', 'CreatePost.tsx');
+  assert.match(src, /imageCompression/);
+  assert.match(src, /FormData/);
+  assert.match(src, /\/posts/);
+});
