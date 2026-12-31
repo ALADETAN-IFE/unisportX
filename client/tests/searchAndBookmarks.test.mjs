@@ -15,3 +15,11 @@ test('searchApi and SearchBar implement post and video search contract', () => {
   assert.match(barSrc, /role="search"/);
   assert.match(barSrc, /type="search"/);
 });
+
+test('bookmarkApi, BookmarkButton, SavedPage, and Route wire /app/saved', () => {
+  const apiSrc = readSrc('api', 'bookmarkApi.ts');
+  assert.match(apiSrc, /\/bookmarks/);
+  assert.match(readSrc('components', 'BookmarkButton.tsx'), /aria-pressed=\{bookmarked\}/);
+  assert.match(readSrc('pages', 'SavedPage.tsx'), /Saved Items/);
+  assert.match(readSrc('routes', 'Route.tsx'), /path:\s*"saved"/);
+});
