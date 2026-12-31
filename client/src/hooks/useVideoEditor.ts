@@ -1,3 +1,7 @@
+/**
+ * @module hooks/useVideoEditor
+ * @description Hook handling client-side video validation, preview URLs, trimming, and thumbnail capture.
+ */
 // src/hooks/useVideoEditor.ts
 import { useState, useRef, useEffect, useCallback } from "react";
 
