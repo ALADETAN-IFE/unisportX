@@ -1,0 +1,8 @@
+paths:
+  /sitemap.xml:
+    get:
+      tags: [Utilities]
+      summary: Generate dynamic XML sitemap for public routes, posts, and videos
+      responses:
+        '200':
+          description: XML sitemap payload
