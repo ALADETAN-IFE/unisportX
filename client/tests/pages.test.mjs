@@ -33,3 +33,10 @@ test('LoginPage handles unverified user resend flow and expired session param', 
   assert.match(src, /ResendVerification/);
   assert.match(src, /params\.get\('expired'\)/);
 });
+
+test('SignupPage handles Axios and non-Axios errors and navigates to /login', () => {
+  const src = readPage('SignupPage.tsx');
+  assert.match(src, /axios\.isAxiosError\(err\)/);
+  assert.match(src, /err instanceof Error/);
+  assert.match(src, /navigate\('\/login'\)/);
+});
