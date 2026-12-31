@@ -86,3 +86,40 @@ test('completeResumableUpload rejects missing videoId and missing metadata', asy
   );
   assert.equal(noMetaRes.statusCode, 400);
 });
+
+test('getVideos clamps page/limit and returns pagination metadata', async () => {
+  let capturedSkip = null;
+  let capturedLimit = null;
+  const ctrl = loadVideoCtrl({
+    '../models/Video': {
+      find: () => ({
+        sort: () => ({
+          skip: (s) => {
+            capturedSkip = s;
+            return {
+              limit: (l) => {
+                capturedLimit = l;
+                return {
+                  populate: () => ({
+                    lean: async () => [{ _id: 'v1' }],
+                  }),
+                };
+              },
+            };
+          },
+        }),
+      }),
+      countDocuments: async () => 25,
+    },
+  });
+
+  const res = createMockRes();
+  await ctrl.getVideos({ query: { page: '2', limit: '500' } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(capturedLimit, 100);
+  assert.equal(capturedSkip, 100);
+  assert.equal(res.body.currentPage, 2);
+  assert.equal(res.body.totalPages, 1);
+  assert.equal(res.body.totalVideos, 25);
+});
