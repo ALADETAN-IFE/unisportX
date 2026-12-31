@@ -1,3 +1,7 @@
+/**
+ * @module global/Redux-Store/Store
+ * @description Persisted Redux Toolkit store configuration and typed RootState/AppDispatch exports.
+ */
 import { configureStore } from "@reduxjs/toolkit";
 import uniSportXReducer from "../Redux-actions/actions";
 import {
