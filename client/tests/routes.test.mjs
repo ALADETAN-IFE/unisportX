@@ -10,3 +10,11 @@ test('Route.tsx registers public auth and legal routes', () => {
     assert.ok(src.includes(`path: "${routePath}"`), `Missing route ${routePath}`);
   }
 });
+
+test('Route.tsx protects /app and /app/manage with PRroute and AdminRoute', () => {
+  assert.match(src, /path:\s*"app"/);
+  assert.match(src, /element:\s*<PRroute \/>/);
+  assert.match(src, /path:\s*"videos"/);
+  assert.match(src, /path:\s*"manage"/);
+  assert.match(src, /<AdminRoute>/);
+});
