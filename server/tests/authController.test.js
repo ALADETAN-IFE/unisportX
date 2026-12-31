@@ -85,3 +85,15 @@ test('forgotPassword returns generic 200 when email is unknown', async () => {
   assert.equal(res.statusCode, 200);
   assert.match(res.body.message, /If your email is in our system/);
 });
+
+test('resendVerification returns generic 200 when user is missing or already verified', async () => {
+  const ctrl = loadAuthCtrl({
+    '../models/User': { findOne: async () => ({ isVerified: true }) },
+  });
+  const res = createMockRes();
+  await ctrl.resendVerification({ body: { email: 'verified@uni.edu' } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.success, true);
+  assert.match(res.body.message, /If your email is registered/);
+});
