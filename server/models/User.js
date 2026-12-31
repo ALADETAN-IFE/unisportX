@@ -32,6 +32,16 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  bio: {
+    type: String,
+    default: '',
+    maxlength: 300
+  },
+  faculty: {
+    type: String,
+    default: '',
+    maxlength: 100
+  },
   isVerified: {
     type: Boolean,
     default: false
