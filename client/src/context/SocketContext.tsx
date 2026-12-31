@@ -11,6 +11,7 @@ interface SocketContextType {
   isConnected: boolean;
   joinPost: (postId: string) => void;
   leavePost: (postId: string) => void;
+  joinUserRoom: (userId: string) => void;
 }
 
 const SocketContext = createContext<SocketContextType | undefined>(undefined);
@@ -84,11 +85,18 @@ export const SocketProvider: React.FC<SocketProviderProps> = ({ children }) => {
     }
   };
 
+  const joinUserRoom = (userId: string) => {
+    if (socket && isConnected && userId) {
+      socket.emit('join-user', userId);
+    }
+  };
+
   const value: SocketContextType = {
     socket,
     isConnected,
     joinPost,
     leavePost,
+    joinUserRoom,
   };
 
   return (
