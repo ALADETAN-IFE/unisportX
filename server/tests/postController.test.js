@@ -27,3 +27,51 @@ test('createPost rejects invalid category, oversized content, and empty payload'
   await ctrl.createPost({ body: {}, user: { id: 'u1' } }, emptyRes);
   assert.equal(emptyRes.statusCode, 400);
 });
+
+test('getPosts rejects invalid author ObjectId and slices merged feed per page', async () => {
+  const ctrl = loadPostCtrl({
+    mongoose: { Types: { ObjectId: { isValid: (v) => v === '507f1f77bcf86cd799439011' } } },
+    '../models/Post': {
+      find: () => ({
+        populate: () => ({
+          populate: () => ({
+            populate: () => ({
+              sort: () => ({
+                limit: () => ({
+                  lean: async () => [
+                    { _id: 'p1', createdAt: '2026-01-04T00:00:00Z' },
+                    { _id: 'p2', createdAt: '2026-01-02T00:00:00Z' },
+                  ],
+                }),
+              }),
+            }),
+          }),
+        }),
+      }),
+      countDocuments: async () => 2,
+    },
+    '../models/Video': {
+      find: () => ({
+        populate: () => ({
+          sort: () => ({
+            limit: () => ({
+              lean: async () => [{ _id: 'v1', uploadTime: '2026-01-03T00:00:00Z' }],
+            }),
+          }),
+        }),
+      }),
+      countDocuments: async () => 1,
+    },
+  });
+
+  const badAuthorRes = createMockRes();
+  await ctrl.getPosts({ query: { author: 'bad-id' } }, badAuthorRes);
+  assert.equal(badAuthorRes.statusCode, 400);
+
+  const pageRes = createMockRes();
+  await ctrl.getPosts({ query: { page: '2', limit: '1' } }, pageRes);
+  assert.equal(pageRes.statusCode, 200);
+  assert.equal(pageRes.body.posts.length, 1);
+  assert.equal(pageRes.body.posts[0]._id, 'v1');
+  assert.equal(pageRes.body.totalPages, 3);
+});
