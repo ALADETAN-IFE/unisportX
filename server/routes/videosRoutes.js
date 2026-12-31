@@ -1,3 +1,7 @@
+/**
+ * @module routes/videosRoutes
+ * @description Express router for resumable YouTube upload endpoints and video queries.
+ */
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
