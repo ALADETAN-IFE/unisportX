@@ -1,3 +1,7 @@
+/**
+ * @module utils/universitySelector
+ * @description Fetchers for Wikidata country list and server-proxied HipoLabs university search.
+ */
 interface Country {
   id: string;       // Q-code (Q30, Q145...)
   name: string;     // Country name (e.g., Nigeria)
