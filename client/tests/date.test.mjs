@@ -9,3 +9,8 @@ test('formatRelativeTime returns "Just now" for timestamps under 1 minute ago', 
   const recent = new Date(Date.now() - 20_000).toISOString();
   assert.equal(dateMod.formatRelativeTime(recent), 'Just now');
 });
+
+test('formatRelativeTime returns minutes ago under 1 hour', () => {
+  const fifteenMinsAgo = new Date(Date.now() - 15 * 60_000).toISOString();
+  assert.equal(dateMod.formatRelativeTime(fifteenMinsAgo), '15m ago');
+});
