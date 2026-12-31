@@ -20,6 +20,7 @@ import PrivacyPolicy from "../pages/PrivacyPolicy";
 import TermsAndConditions from "../pages/TermsAndConditions";
 import AuthCallback from "../pages/AuthCallback";
 import PostPage from "../pages/PostPage";
+import SavedPage from "../pages/SavedPage";
 // import UniSelect from "../components/UniSelect";
 
 
@@ -86,6 +87,10 @@ const Routes = createBrowserRouter([
           {
             path: "videos",
             element: <VideosPage />,
+          },
+          {
+            path: "saved",
+            element: <SavedPage />,
           },
           {
             path: "manage",
