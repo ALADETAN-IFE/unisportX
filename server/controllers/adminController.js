@@ -1,3 +1,7 @@
+/**
+ * @module controllers/adminController
+ * @description Admin user-management and video moderation handlers.
+ */
 const User = require('../models/User');
 const Video = require('../models/Video');
 
