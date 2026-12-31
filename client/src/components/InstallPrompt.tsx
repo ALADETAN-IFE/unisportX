@@ -149,6 +149,8 @@ const InstallPrompt = () => {
                 </div>
               </div>
               <button
+                type="button"
+                aria-label="Dismiss iOS install instructions"
                 onClick={handleCloseIosPrompt}
                 className="text-yellow-400 hover:text-yellow-600 dark:hover:text-yellow-200 transition-colors"
         >
