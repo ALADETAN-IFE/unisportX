@@ -91,3 +91,38 @@ test('updatePost returns 404 when missing and 403 for non-author', async () => {
   await forbiddenCtrl.updatePost({ params: { id: 'p1' }, body: { content: 'ok' }, user: { id: 'other-2' } }, forbiddenRes);
   assert.equal(forbiddenRes.statusCode, 403);
 });
+
+test('deletePost enforces ownership and settles Cloudinary cleanup before deleting DB doc', async () => {
+  const destroyed = [];
+  let deletedId = null;
+  const ctrl = loadPostCtrl({
+    '../models/Post': {
+      findById: async () => ({
+        author: 'owner-1',
+        images: [{ public_id: 'img-1' }, { public_id: 'img-2' }],
+      }),
+      findByIdAndDelete: async (id) => {
+        deletedId = id;
+      },
+    },
+    '../config/cloudinary': {
+      uploader: {
+        destroy: async (pid) => {
+          destroyed.push(pid);
+          if (pid === 'img-1') throw new Error('already gone');
+          return { result: 'ok' };
+        },
+      },
+    },
+  });
+
+  const forbiddenRes = createMockRes();
+  await ctrl.deletePost({ params: { id: 'p1' }, user: { id: 'intruder' } }, forbiddenRes);
+  assert.equal(forbiddenRes.statusCode, 403);
+
+  const okRes = createMockRes();
+  await ctrl.deletePost({ params: { id: 'p1' }, user: { id: 'owner-1' } }, okRes);
+  assert.deepEqual(destroyed, ['img-1', 'img-2']);
+  assert.equal(deletedId, 'p1');
+  assert.deepEqual(okRes.body, { message: 'Post deleted successfully' });
+});
