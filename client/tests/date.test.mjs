@@ -19,3 +19,8 @@ test('formatRelativeTime returns hours ago under 24 hours', () => {
   const fiveHoursAgo = new Date(Date.now() - 5 * 3_600_000).toISOString();
   assert.equal(dateMod.formatRelativeTime(fiveHoursAgo), '5h ago');
 });
+
+test('formatRelativeTime returns days ago under 30 days', () => {
+  const sixDaysAgo = new Date(Date.now() - 6 * 86_400_000).toISOString();
+  assert.equal(dateMod.formatRelativeTime(sixDaysAgo), '6d ago');
+});
