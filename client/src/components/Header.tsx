@@ -210,6 +210,7 @@ const Header = ({darkMode, setDarkMode}: ModeProps) => {
               onClick={toggleMobileMenu}
               className="p-2 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white"
               aria-label="Toggle mobile menu"
+              aria-expanded={mobileMenuOpen}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (
