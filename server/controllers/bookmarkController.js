@@ -45,3 +45,23 @@ exports.getBookmarks = async (req, res) => {
     res.status(500).json({ message: 'Failed to fetch bookmarks' });
   }
 };
+
+exports.removeBookmark = async (req, res) => {
+  try {
+    const { itemId } = req.params;
+    const userId = req.user.id;
+
+    if (!mongoose.Types.ObjectId.isValid(itemId)) {
+      return res.status(400).json({ message: 'Valid itemId is required' });
+    }
+
+    const deleted = await Bookmark.findOneAndDelete({ user: userId, itemId });
+    if (!deleted) {
+      return res.status(404).json({ message: 'Bookmark not found' });
+    }
+    res.status(200).json({ message: 'Bookmark removed' });
+  } catch (error) {
+    console.error('Error removing bookmark:', error);
+    res.status(500).json({ message: 'Failed to remove bookmark' });
+  }
+};
