@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 test('client logger utility exports createLogger and default logger', () => {
-  const src = fs.readFileSync(path.resolve('client/src/utils/logger.ts'), 'utf8');
+  const src = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'src', 'utils', 'logger.ts'), 'utf8');
   assert.match(src, /export function createLogger/);
   assert.match(src, /export default logger/);
   assert.match(src, /import\.meta/);
