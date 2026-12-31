@@ -74,3 +74,14 @@ test('logout clears token cookie with httpOnly and path=/', () => {
   assert.equal(res.cookies[0].options.path, '/');
   assert.deepEqual(res.body, { success: true, msg: 'Logged out successfully' });
 });
+
+test('forgotPassword returns generic 200 when email is unknown', async () => {
+  const ctrl = loadAuthCtrl({
+    '../models/User': { findOne: async () => null },
+  });
+  const res = createMockRes();
+  await ctrl.forgotPassword({ body: { email: 'missing@uni.edu' } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.match(res.body.message, /If your email is in our system/);
+});
