@@ -75,3 +75,19 @@ test('getPosts rejects invalid author ObjectId and slices merged feed per page',
   assert.equal(pageRes.body.posts[0]._id, 'v1');
   assert.equal(pageRes.body.totalPages, 3);
 });
+
+test('updatePost returns 404 when missing and 403 for non-author', async () => {
+  const missingCtrl = loadPostCtrl({
+    '../models/Post': { findById: async () => null },
+  });
+  const missingRes = createMockRes();
+  await missingCtrl.updatePost({ params: { id: 'p1' }, body: { content: 'ok' }, user: { id: 'u1' } }, missingRes);
+  assert.equal(missingRes.statusCode, 404);
+
+  const forbiddenCtrl = loadPostCtrl({
+    '../models/Post': { findById: async () => ({ author: 'owner-1' }) },
+  });
+  const forbiddenRes = createMockRes();
+  await forbiddenCtrl.updatePost({ params: { id: 'p1' }, body: { content: 'ok' }, user: { id: 'other-2' } }, forbiddenRes);
+  assert.equal(forbiddenRes.statusCode, 403);
+});
