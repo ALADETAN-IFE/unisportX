@@ -1,3 +1,7 @@
+/**
+ * @module utils/auth
+ * @description Session verification helper calling POST /api/auth/check with credential cookies.
+ */
 import axios from 'axios';
 
 export async function checkAuth() {
