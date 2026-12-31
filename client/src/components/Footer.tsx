@@ -20,7 +20,7 @@ const Footer = () => {
           <Link to="/" className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition">Home</Link>
           <Link to="/app/videos" className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition">Videos</Link>
           <Link to="/app" className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition">Feed</Link>
-          <span onClick={scrollToTop} className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer">About</span>
+          <button type="button" onClick={scrollToTop} className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer bg-transparent border-0 p-0">About</button>
         </nav>
         {/* Tagline & Socials */}
         <div className="flex flex-col items-center md:items-end gap-2">
