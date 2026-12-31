@@ -1,0 +1,27 @@
+paths:
+  /bookmarks:
+    get:
+      tags: [Bookmarks]
+      summary: List saved bookmarks for the authenticated user
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Array of bookmark records
+    post:
+      tags: [Bookmarks]
+      summary: Save a post or video to bookmarks
+      security:
+        - cookieAuth: []
+      responses:
+        '201':
+          description: Bookmark saved
+  /bookmarks/{itemId}:
+    delete:
+      tags: [Bookmarks]
+      summary: Remove a saved bookmark by itemId
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Bookmark removed
