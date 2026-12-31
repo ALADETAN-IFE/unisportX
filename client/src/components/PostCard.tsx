@@ -405,6 +405,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, onPostUpdated }) => {
                   navigate(`/app/${post._id}`)
                 } 
               }}
+            aria-label={`View ${localPost.commentCount} comments`}
             className="flex items-center space-x-1 px-3 py-1 rounded-full text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -420,6 +421,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, onPostUpdated }) => {
                   navigator.clipboard.writeText(window.location.href);
                   toast.success('Link copied to clipboard!');
           }}
+            aria-label="Share post"
             className="flex items-center space-x-1 px-3 py-1 rounded-full text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
           >
             <RiShareForwardFill size={16}/>
