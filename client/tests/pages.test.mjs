@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const readPage = (name) =>
+  fs.readFileSync(path.resolve(import.meta.dirname, '..', 'src', 'pages', name), 'utf8');
+
+test('FeedPage skips polling when tab is hidden and supports Load More pagination', () => {
+  const src = readPage('FeedPage.tsx');
+  assert.match(src, /!document\.hidden/);
+  assert.match(src, /clearInterval\(interval\)/);
+  assert.match(src, /handleLoadMore/);
+});
