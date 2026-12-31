@@ -1,3 +1,7 @@
+/**
+ * @module pages/SignupPage
+ * @description User registration page with password visibility toggle and Google OAuth option.
+ */
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
