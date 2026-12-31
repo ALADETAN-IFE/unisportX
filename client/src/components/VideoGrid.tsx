@@ -130,10 +130,11 @@ const VideoGrid = ({ loadVideos, setLoadVideos }: reloadVideo) => {
         {/* Faculty Filter */}
         {videos.length > 0 && (
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label htmlFor="video-faculty-filter" className="text-sm font-medium text-gray-700 dark:text-gray-300">
               Filter by Faculty:
             </label>
             <select
+              id="video-faculty-filter"
               value={selectedFaculty}
               onChange={(e) => setSelectedFaculty(e.target.value)}
               className="px-3 py-1 text-sm border rounded-md dark:bg-gray-700 dark:text-white"
