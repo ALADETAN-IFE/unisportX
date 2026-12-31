@@ -1,3 +1,7 @@
+/**
+ * @module utils/logger
+ * @description Development-gated client logger suppressing debug/info noise in production builds.
+ */
 type LogMethod = (...args: unknown[]) => void;
 
 export function createLogger(isDev = Boolean((import.meta as { env?: { DEV?: boolean } }).env?.DEV)) {
