@@ -13,3 +13,11 @@ test('modal components expose role="dialog" and aria-modal="true"', () => {
     assert.match(src, /aria-modal="true"/, `Missing aria-modal=true in ${name}`);
   }
 });
+
+test('icon-only action buttons provide aria-label attributes', () => {
+  assert.match(readComp('components', 'ScrollToTopBtn.tsx'), /aria-label="Scroll to top"/);
+  assert.match(readComp('components', 'Header.tsx'), /aria-expanded=\{mobileMenuOpen\}/);
+  assert.match(readComp('components', 'PostCard.tsx'), /aria-label="Edit post"/);
+  assert.match(readComp('components', 'PostCard.tsx'), /aria-label="Delete post"/);
+  assert.match(readComp('components', 'InstallPrompt.tsx'), /aria-label="Dismiss iOS install instructions"/);
+});
