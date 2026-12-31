@@ -1,3 +1,7 @@
+/**
+ * @module config/brevo
+ * @description Transactional email transport backed by the Brevo REST API.
+ */
 const axios = require('axios');
 require('dotenv').config();
 const logger = require('../utils/logger');
