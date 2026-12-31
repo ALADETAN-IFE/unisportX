@@ -11,6 +11,7 @@ const sitemap = require('./routes/sitemap')
 const hipolabsUniRoutes = require('./routes/hipolabsUniRoutes');
 const bookmarkRoutes = require('./routes/bookmarkRoutes');
 const userRoutes = require('./routes/userRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
 const helmet = require('helmet');
 const { createRateLimiter } = require('./middleware/rateLimit');
 const morgan = require('morgan');
@@ -75,6 +76,7 @@ app.use('/api/posts', postRoutes);
 app.use('/api/universities', hipolabsUniRoutes);
 app.use('/api/bookmarks', bookmarkRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/notifications', notificationRoutes);
 app.use('/', sitemap);
 
 
