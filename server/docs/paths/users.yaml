@@ -1,0 +1,25 @@
+paths:
+  /users/{id}/profile:
+    get:
+      tags: [Users]
+      summary: Fetch public user profile and post/video counts
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Public profile and stats
+        '404':
+          description: User not found or inactive
+  /users/profile:
+    patch:
+      tags: [Users]
+      summary: Update authenticated user bio, faculty, or avatar
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Profile updated
