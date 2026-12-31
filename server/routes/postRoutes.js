@@ -16,11 +16,13 @@ const {
   removeComment,
   getUserPosts
 } = require('../controllers/postController');
+const { searchPosts } = require('../controllers/searchController');
 const { uploadSingle, uploadMultiple } = require('../middleware/upload');
 const auth = require('../middleware/auth');
 
 // Public routes
 router.get('/', getPosts);
+router.get('/search', searchPosts);
 router.get('/:postId', getPost);
 router.get('/user/:userId', getUserPosts);
 
