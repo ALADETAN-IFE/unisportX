@@ -15,6 +15,7 @@ import { Feed, Video } from '../assets/Icon';
 import { scrollToTop } from '../utils/scrollToTop';
 // import { logOut } from '../global/Redux-actions/actions';
 import LogoutConfirm from './LogoutConfirm';
+import NotificationBell from './NotificationBell';
 import { toast } from 'react-toastify';
 import { forceLogout } from '../utils/user';
 
@@ -134,6 +135,7 @@ const Header = ({darkMode, setDarkMode}: ModeProps) => {
                     Feed
                   </Link>
                 )}
+                <NotificationBell />
                 {userData?._id && (
                   <Link
                     to={`/app/profile/${userData._id}`}
