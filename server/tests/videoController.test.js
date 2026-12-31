@@ -71,3 +71,18 @@ test('initResumableUpload validates required metadata, length, MIME type, and fi
   );
   assert.equal(badSizeRes.statusCode, 400);
 });
+
+test('completeResumableUpload rejects missing videoId and missing metadata', async () => {
+  const ctrl = loadVideoCtrl();
+
+  const noIdRes = createMockRes();
+  await ctrl.completeResumableUpload({ body: { videoId: '  ' }, user: { id: 'u1' } }, noIdRes);
+  assert.equal(noIdRes.statusCode, 400);
+
+  const noMetaRes = createMockRes();
+  await ctrl.completeResumableUpload(
+    { body: { videoId: 'yt-123', title: 'Goal' }, user: { id: 'u1' } },
+    noMetaRes
+  );
+  assert.equal(noMetaRes.statusCode, 400);
+});
