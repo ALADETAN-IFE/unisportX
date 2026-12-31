@@ -67,3 +67,10 @@ test('Comment component formats date and supports handleDeleteComment', () => {
   assert.match(src, /formatDate/);
   assert.match(src, /comment\.content/);
 });
+
+test('UploadForm uses direct resumable YouTube init and complete endpoints', () => {
+  const src = readSrc('components', 'UploadForm.tsx');
+  assert.match(src, /\/videos\/init-upload/);
+  assert.match(src, /axios\.put\(uploadUrl/);
+  assert.match(src, /\/videos\/complete-upload/);
+});
