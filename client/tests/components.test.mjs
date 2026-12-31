@@ -12,3 +12,11 @@ test('Header uses forceLogout and does not contain commented token debug code', 
   assert.doesNotMatch(src, /getToken/);
   assert.match(src, /LogoutConfirm/);
 });
+
+test('Footer renders navigation links and dynamic copyright year', () => {
+  const src = readSrc('components', 'Footer.tsx');
+  assert.match(src, /to="\/"/);
+  assert.match(src, /to="\/app\/videos"/);
+  assert.match(src, /to="\/app"/);
+  assert.match(src, /new Date\(\)\.getFullYear\(\)/);
+});
