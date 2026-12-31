@@ -102,6 +102,9 @@ const EditPost: React.FC<EditPostProps> = ({ post, isOpen, onClose, onPostUpdate
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Edit Post"
         className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
         onClick={onClose}
       >
