@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info:
+  title: UniSportX API
+  version: 1.0.0
+  description: REST API specification for UniSportX university sports social and video platform.
+servers:
+  - url: http://localhost:5000/api
+    description: Local development API server
+tags:
+  - name: Auth
+  - name: Posts
+  - name: Videos
+  - name: Search
+  - name: Bookmarks
+  - name: Users
+  - name: Notifications
+  - name: Admin
+  - name: Utilities
