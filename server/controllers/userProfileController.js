@@ -32,3 +32,42 @@ exports.getUserProfile = async (req, res) => {
     res.status(500).json({ message: 'Failed to load profile' });
   }
 };
+
+exports.updateMyProfile = async (req, res) => {
+  try {
+    const { bio, faculty, profilePicture } = req.body;
+    const updates = {};
+
+    if (bio !== undefined) {
+      if (typeof bio !== 'string' || bio.length > 300) {
+        return res.status(400).json({ message: 'Bio must be 300 characters or fewer' });
+      }
+      updates.bio = bio.trim();
+    }
+    if (faculty !== undefined) {
+      if (typeof faculty !== 'string' || faculty.length > 100) {
+        return res.status(400).json({ message: 'Faculty must be 100 characters or fewer' });
+      }
+      updates.faculty = faculty.trim();
+    }
+    if (profilePicture !== undefined) {
+      if (typeof profilePicture !== 'string') {
+        return res.status(400).json({ message: 'Invalid profilePicture URL' });
+      }
+      updates.profilePicture = profilePicture.trim();
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(req.user.id, updates, {
+      new: true,
+      select: 'username email profilePicture bio faculty role isVerified',
+    }).lean();
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    res.status(200).json({ message: 'Profile updated', user: updatedUser });
+  } catch (error) {
+    console.error('Error updating profile:', error);
+    res.status(500).json({ message: 'Failed to update profile' });
+  }
+};
