@@ -19,3 +19,10 @@ test('VideosPage renders SEO metadata, VideoGrid, and UploadForm', () => {
   assert.match(src, /VideoGrid/);
   assert.match(src, /UploadForm/);
 });
+
+test('AdminPage guards nullable uploadedBy email in video filter and supports tabs', () => {
+  const src = readPage('AdminPage.tsx');
+  assert.match(src, /uploadedBy\?\.email/);
+  assert.match(src, /activeTab === 'videos'/);
+  assert.match(src, /\/admin\/users\/all-user/);
+});
