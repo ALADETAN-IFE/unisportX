@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const dateMod = await import(pathToFileURL(path.resolve(import.meta.dirname, '..', 'src', 'utils', 'date.ts')).href);
+
+test('formatRelativeTime returns "Just now" for timestamps under 1 minute ago', () => {
+  const recent = new Date(Date.now() - 20_000).toISOString();
+  assert.equal(dateMod.formatRelativeTime(recent), 'Just now');
+});
