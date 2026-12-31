@@ -1,0 +1,35 @@
+paths:
+  /videos/get-videos:
+    get:
+      tags: [Videos]
+      summary: Get paginated sports highlight videos
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paginated list of videos
+  /videos/init-upload:
+    post:
+      tags: [Videos]
+      summary: Initialize a direct resumable YouTube upload session
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Resumable uploadUrl and playlistId returned
+  /videos/complete-upload:
+    post:
+      tags: [Videos]
+      summary: Persist metadata after direct YouTube upload completes
+      security:
+        - cookieAuth: []
+      responses:
+        '201':
+          description: Video metadata saved
