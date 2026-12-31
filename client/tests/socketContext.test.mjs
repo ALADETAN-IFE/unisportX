@@ -10,3 +10,9 @@ test('SocketContext falls back to VITE_SERVER_URL base origin when VITE_SERVER_U
   assert.match(src, /import\.meta\.env\.VITE_SERVER_URL\?\.replace\(/);
   assert.match(src, /withCredentials:\s*true/);
 });
+
+test('SocketContext exposes joinPost, leavePost, and closes socket on unmount', () => {
+  assert.match(src, /socket\.emit\('join-post', postId\)/);
+  assert.match(src, /socket\.emit\('leave-post', postId\)/);
+  assert.match(src, /newSocket\.close\(\)/);
+});
