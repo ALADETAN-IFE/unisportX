@@ -1,3 +1,7 @@
+/**
+ * @module layout/Layout
+ * @description Root application shell rendering Header, Footer, network banner, and nested routes.
+ */
 import { Outlet, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import { useState, useEffect } from "react";
