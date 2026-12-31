@@ -46,3 +46,16 @@ exports.markNotificationRead = async (req, res) => {
     res.status(500).json({ message: 'Failed to update notification' });
   }
 };
+
+exports.markAllNotificationsRead = async (req, res) => {
+  try {
+    await Notification.updateMany(
+      { recipient: req.user.id, isRead: false },
+      { isRead: true }
+    );
+    res.status(200).json({ message: 'All notifications marked as read' });
+  } catch (error) {
+    console.error('Error marking notifications read:', error);
+    res.status(500).json({ message: 'Failed to mark notifications as read' });
+  }
+};
