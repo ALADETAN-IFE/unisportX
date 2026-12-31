@@ -134,6 +134,14 @@ const Header = ({darkMode, setDarkMode}: ModeProps) => {
                     Feed
                   </Link>
                 )}
+                {userData?._id && (
+                  <Link
+                    to={`/app/profile/${userData._id}`}
+                    className="px-3 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 transition duration-200 text-sm"
+                  >
+                    Profile
+                  </Link>
+                )}
                 {location.pathname !== '/app/saved' && (
                   <Link
                     to="/app/saved"
