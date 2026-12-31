@@ -7,6 +7,7 @@ const router = express.Router();
 const multer = require('multer');
 const auth = require('../middleware/auth');
 const { uploadVideo, getVideos, initResumableUpload, completeResumableUpload } = require('../controllers/videoController');
+const { searchVideos } = require('../controllers/searchController');
 
 const videoFileFilter = (req, file, cb) => {
   if (file.mimetype && file.mimetype.startsWith('video/')) {
@@ -29,5 +30,6 @@ router.post('/complete-upload', auth, completeResumableUpload);
 router.post('/upload-youtube', [auth, upload.single('video')], uploadVideo);
 
 router.get('/get-videos', getVideos);
+router.get('/search', searchVideos);
 
 module.exports = router;
