@@ -1,3 +1,7 @@
+/**
+ * @module components/Header
+ * @description Top navigation bar with theme toggle, responsive menu, and logout confirmation.
+ */
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 // import axios from 'axios';
