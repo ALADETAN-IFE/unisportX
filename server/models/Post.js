@@ -1,3 +1,7 @@
+/**
+ * @module models/Post
+ * @description Mongoose Post schema with embedded reactions, comments, virtual counts, and indexes.
+ */
 const mongoose = require('mongoose');
 
 const commentSchema = new mongoose.Schema({
