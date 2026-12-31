@@ -70,3 +70,22 @@ test('toggleUserStatus blocks self-toggle and non-boolean isActive', async () =>
   assert.equal(typeRes.statusCode, 400);
   assert.deepEqual(typeRes.body, { message: 'isActive boolean is required' });
 });
+
+test('deleteVideo returns 404 when missing and 200 when deleted', async () => {
+  const missingCtrl = loadWithMocks('server/controllers/adminController.js', {
+    '../models/User': {},
+    '../models/Video': { findByIdAndDelete: async () => null },
+  });
+  const missingRes = createMockRes();
+  await missingCtrl.deleteVideo({ params: { id: 'v1' } }, missingRes);
+  assert.equal(missingRes.statusCode, 404);
+
+  const okCtrl = loadWithMocks('server/controllers/adminController.js', {
+    '../models/User': {},
+    '../models/Video': { findByIdAndDelete: async () => ({ title: 'Finals' }) },
+  });
+  const okRes = createMockRes();
+  await okCtrl.deleteVideo({ params: { id: 'v2' } }, okRes);
+  assert.equal(okRes.statusCode, 200);
+  assert.match(okRes.body.message, /Finals/);
+});
