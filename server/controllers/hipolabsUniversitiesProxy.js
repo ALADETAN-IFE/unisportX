@@ -1,3 +1,7 @@
+/**
+ * @module controllers/hipolabsUniversitiesProxy
+ * @description Server-side proxy for querying HipoLabs universities by country over HTTPS/HTTP.
+ */
 // const fetch = require('node-fetch');
 const axios = require('axios');
 
